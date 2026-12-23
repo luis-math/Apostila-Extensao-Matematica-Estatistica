@@ -1,0 +1,270 @@
+\chapter{Estatística descritiva}
+
+\encontro{Tabelas, gráficos e medidas de posição}
+\objetivo{Organizar dados, ler gráficos com senso crítico e escolher a medida de posição adequada.}
+
+\begin{roteiro}
+10 min & Correção da tarefa \\
+30 min & Teoria essencial \\
+15 min & Exemplos resolvidos \\
+20 min & Prática: tabular a pesquisa da turma, feita no encontro 1 \\
+20 min & Exercícios \\
+5 min & Fechamento e tarefa \\
+\end{roteiro}
+
+\subsection*{Teoria essencial}
+\conceito{Tipos de variável}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{YYY}
+\toprule
+\textbf{Tipo} & \textbf{Exemplo} & \textbf{Gráfico adequado} \\
+\midrule
+Qualitativa nominal & Meio de transporte & Barras \\
+Qualitativa ordinal & Escolaridade & Barras, na ordem das categorias \\
+Quantitativa discreta & Número de irmãos & Barras ou pontos \\
+Quantitativa contínua & Tempo de deslocamento & Histograma ou boxplot \\
+Valores ao longo do tempo & Vendas por mês & Linhas \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\conceito{Distribuição de frequências.} Os dados abaixo, fictícios, são os tempos de deslocamento de 20 estudantes, em minutos:
+
+10, 15, 15, 20, 20, 20, 25, 25, 30, 30, 30, 30, 35, 40, 40, 45, 50, 55, 60, 65
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Tempo (min)} & \textbf{Frequência} & \textbf{Frequência relativa} & \textbf{Relativa acumulada} \\
+\midrule
+$\mathopen{[}10, 20\mathclose{[}$ & 3 & 15\% & 15\% \\
+$\mathopen{[}20, 30\mathclose{[}$ & 5 & 25\% & 40\% \\
+$\mathopen{[}30, 40\mathclose{[}$ & 5 & 25\% & 65\% \\
+$\mathopen{[}40, 50\mathclose{[}$ & 3 & 15\% & 80\% \\
+$\mathopen{[}50, 60\mathclose{[}$ & 2 & 10\% & 90\% \\
+$\mathopen{[}60, 70\mathclose{[}$ & 2 & 10\% & 100\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar interval, width=11cm, height=6.2cm, xmin=10, xmax=70, ymin=0, ymax=5.8, xtick={10,20,...,70}, xticklabel={$\pgfmathprintnumber{\tick}$}, x tick label as interval=false, ytick={0,...,5}, ymajorgrids, grid style={gray!25}, axis lines=left, xlabel={Tempo de deslocamento (min)}, ylabel={Número de estudantes}, label style={font=\footnotesize}, tick label style={font=\footnotesize}]
+  \addplot[fill=cor!55, draw=white] coordinates {(10,3) (20,5) (30,5) (40,3) (50,2) (60,2) (70,0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Tempo de deslocamento de 20 estudantes (dados fictícios)}
+\end{figure}
+
+\conceito{Medidas de posição}
+
+\begin{itemize}
+  \item \textbf{Média:} soma dos valores dividida pela quantidade. É puxada por valores extremos.
+  \item \textbf{Média ponderada:} soma de valor $\times$ peso, dividida pela soma dos pesos.
+  \item \textbf{Mediana:} valor central dos dados ordenados. Se a quantidade é par, é a média dos dois centrais. Resiste a extremos.
+  \item \textbf{Moda:} valor mais frequente. É a única que serve para variáveis qualitativas nominais.
+\end{itemize}
+
+\conceito{Leitura crítica de gráficos.} Antes de concluir, confira: o eixo vertical começa em zero? Os intervalos são iguais? Qual é a fonte e o tamanho da amostra?
+
+\subsection*{Exemplos resolvidos}
+\begin{exemplo}
+Calcule média, mediana e moda dos 20 tempos de deslocamento.
+\solucao A soma é 660, e a média é $\frac{660}{20}=33$ min. O 10º e o 11º valores são 30 e 30: mediana de 30 min. O valor 30 aparece quatro vezes: moda de 30 min.
+\end{exemplo}
+
+\begin{exemplo}
+Estime a média usando só a tabela de classes.
+\solucao Use os pontos médios 15, 25, 35, 45, 55 e 65: $\tfrac{1}{20}(15\cdot 3+25\cdot 5+35\cdot 5+45\cdot 3+55\cdot 2+65\cdot 2)=\frac{720}{20}=36$ min. A diferença para 33 vem da perda de detalhe ao agrupar.
+\end{exemplo}
+
+\subsection*{Exercícios}
+
+\nivel{1}{fixação}
+\begin{exercicios}
+\item Calcule média, mediana e moda de 3, 7, 7, 2, 9, 5, 7, 8.
+
+\item A tabela mostra o número de irmãos em uma turma.
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Irmãos} & \textbf{0} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} \\
+\midrule
+Estudantes & 6 & 10 & 8 & 4 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Calcule média, mediana, moda e a porcentagem de estudantes com 2 irmãos ou mais.
+
+\item Um estudante tirou 6,0 (peso 2), 7,5 (peso 3) e 9,0 (peso 5). Qual é a média ponderada?
+
+\item Em um gráfico de setores, $72^{\circ}$ representam 45 estudantes. Quantos estudantes foram pesquisados? Que ângulo representa 40\% deles?
+
+\end{exercicios}
+
+\nivel{2}{aplicação}
+\begin{exercicios}[resume]
+\item Uma empresa tem 5 funcionários com salário de R\$~2.000,00, 2 com R\$~3.500,00 e 1 diretor com R\$~21.000,00. Calcule média, mediana e moda. Qual medida descreve melhor o salário típico?
+
+\item A média de 8 números é 15. Retirando um deles, a média passa a 14. Qual número foi retirado?
+
+\item A turma A, com 30 estudantes, teve média 6,0. A turma B, com 20 estudantes, teve média 7,5. Qual é a média das duas turmas juntas?
+
+\item Um carro vai de uma cidade a outra a 60~km/h e volta pelo mesmo caminho a 40~km/h. Qual é a velocidade média do percurso total?
+
+\item As vendas de uma loja passaram de 98 para 102 unidades. No gráfico de barras publicado, o eixo vertical começa em 96. Quantas vezes maior parece a segunda barra? Qual foi o aumento percentual real?
+
+\end{exercicios}
+
+\nivel{3}{desafio}
+\begin{exercicios}[resume]
+\item Cinco inteiros positivos têm média 6, mediana 7 e moda única 8. Encontre todas as listas possíveis.
+
+\item Prove que a soma dos desvios em relação à média é sempre zero.
+
+\item Dois métodos de ensino foram testados. A tabela mostra aprovados sobre total.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Método} & \textbf{Questões fáceis} & \textbf{Questões difíceis} \\
+\midrule
+A & 18 de 20 & 40 de 80 \\
+B & 64 de 80 & 8 de 20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Compare os métodos em cada tipo de questão e no total. O que explica a aparente contradição?
+
+\end{exercicios}
+
+\encontro{Dispersão, quartis e oficina OBE}
+\objetivo{Medir a variabilidade dos dados, comparar grupos e resolver questões de interpretação no estilo da OBE.}
+
+\begin{roteiro}
+10 min & Correção da tarefa \\
+30 min & Teoria essencial \\
+15 min & Exemplos resolvidos \\
+15 min & Exercícios de nível 1 e 2 \\
+25 min & Oficina OBE, em trios \\
+5 min & Fechamento e tarefa \\
+\end{roteiro}
+
+\subsection*{Teoria essencial}
+\conceito{Por que medir dispersão?} Os dados 5, 5, 5 e 0, 5, 10 têm a mesma média, mas contam histórias diferentes.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{YY}
+\toprule
+\textbf{Medida} & \textbf{Como calcular} \\
+\midrule
+Amplitude & máximo $-$ mínimo \\
+Variância $(\sigma ^{2})$ & média dos quadrados dos desvios em relação à média \\
+Variância, forma rápida & (média dos quadrados) $-$ (quadrado da média) \\
+Desvio padrão $(\sigma )$ & raiz quadrada da variância, na unidade dos dados \\
+Coeficiente de variação (CV) & $\dfrac{\text{desvio padrão}}{\text{média}}$, em porcentagem\altalinha \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\conceito{População ou amostra?} Nesta apostila, a variância divide por $n$. Quando os dados são uma amostra usada para estimar a população, divide-se por $n-1$. Verifique qual das duas a questão pede.
+
+\conceito{Quartis.} $Q_1$ é a mediana da metade inferior dos dados ordenados, e $Q_3$, a da metade superior. Se a quantidade é ímpar, a mediana fica fora das metades. Há outras convenções; programas podem dar valores um pouco diferentes.
+
+\conceito{Boxplot.} Reúne mínimo, $Q_1$, mediana, $Q_3$ e máximo. Cada trecho contém cerca de 25\% dos dados. Trecho longo indica dados espalhados, e não mais dados.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[xscale=0.16]
+  \foreach \v in {0,10,...,70} {\draw[gray!35] (\v,0) -- (\v,2); \node[below, font=\footnotesize] at (\v,0) {$\v$};}
+  \draw (0,0) -- (70,0);
+  \draw[thick] (10,1) -- (20,1) (42.5,1) -- (65,1) (10,0.75) -- (10,1.25) (65,0.75) -- (65,1.25);
+  \draw[cor, very thick, fill=cor!15] (20,0.5) rectangle (42.5,1.5);
+  \draw[cor, line width=2pt] (30,0.5) -- (30,1.5);
+  \foreach \v/\n/\r in {10/10/mínimo,20/20/$Q_1$,30/30/mediana,42.5/{42,5}/$Q_3$,65/65/máximo} \node[align=center, font=\footnotesize, above] at (\v,2) {\r\\\textbf{\n}};
+  \node[font=\footnotesize] at (35,-0.95) {Tempo de deslocamento (min)};
+\end{tikzpicture}
+\caption{Boxplot dos mesmos 20 tempos: a caixa reúne a metade central dos dados}
+\end{figure}
+
+\conceito{Valores atípicos.} O intervalo interquartil é $\mathrm{IQ}=Q_3-Q_1$. Pela regra usual, são atípicos os valores abaixo de $Q_1-1{,}5\cdot \mathrm{IQ}$ ou acima de $Q_3+1{,}5\cdot \mathrm{IQ}$.
+
+\subsection*{Exemplos resolvidos}
+\begin{exemplo}
+Calcule a variância e o desvio padrão de 4, 6, 8, 10, 12.
+\solucao Média 8. Desvios: $-4$, $-2$, 0, 2, 4. Quadrados: 16, 4, 0, 4, 16, com soma 40. Variância $\frac{40}{5}=8$ e desvio padrão $\sqrt{8}\approx 2{,}83$.
+\end{exemplo}
+
+\begin{exemplo}
+Em um grupo, a altura média é 170 cm, com desvio 8,5 cm. A massa média é 70 kg, com desvio 10,5 kg. Qual variável é mais dispersa?
+\solucao As unidades são diferentes, então compare os CVs: $\frac{8{,}5}{170}=5\%$ e $\frac{10{,}5}{70}=15\%$. A massa é relativamente mais dispersa.
+\end{exemplo}
+
+\begin{exemplo}
+Há valores atípicos nos 20 tempos de deslocamento?
+\solucao $Q_1=20$ e $Q_3=42{,}5$, com $\mathrm{IQ}=22{,}5$. Os limites são $20-33{,}75=-13{,}75$ e $42{,}5+33{,}75=76{,}25$. Todos os valores estão dentro: não há atípicos.
+\end{exemplo}
+
+\subsection*{Exercícios}
+
+\nivel{1}{fixação}
+\begin{exercicios}
+\item Calcule média, variância e desvio padrão de 2, 4, 4, 4, 5, 5, 7, 9.
+
+\item As notas do grupo A foram 5, 6, 7, 8, 9, e as do grupo B, 3, 5, 7, 9, 11, em uma escala de 0 a 12. Compare médias e variâncias. Qual grupo é mais homogêneo?
+
+\item Para 3, 5, 7, 8, 9, 11, 13, 15, 18, 22, 40, determine mediana, $Q_1$, $Q_3$, IQ e os valores atípicos.
+
+\end{exercicios}
+
+\nivel{2}{aplicação}
+\begin{exercicios}[resume]
+\item Um conjunto tem média 20 e desvio padrão 4. Quais serão a média e o desvio padrão se:
+\par\nopagebreak
+\begin{itens}(2)
+  \task somarmos 10 a todos os valores;
+  \task dobrarmos todos os valores?
+\end{itens}
+
+\item A máquina X enche pacotes de 500~g com desvio de 10~g. A máquina Y enche pacotes de 50~g com desvio de 2~g. Qual é relativamente mais precisa?
+
+\item Dez valores têm soma 50 e soma dos quadrados 300. Calcule a variância e o desvio padrão.
+
+\end{exercicios}
+
+\subsubsection*{Oficina OBE}
+\begin{exercicios}[resume]
+\item O resumo das notas de duas turmas está na tabela.
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Turma} & \textbf{Mínimo} & \textbf{$Q_1$} & \textbf{Mediana} & \textbf{$Q_3$} & \textbf{Máximo} \\
+\midrule
+A & 2 & 4 & 6 & 7 & 10 \\
+B & 3 & 5 & 6 & 8 & 9 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\par\nopagebreak
+\begin{itens}(1)
+  \task Desenhe os dois boxplots na mesma escala.
+  \task Compare amplitude e IQ das turmas.
+  \task Em qual turma é maior a porcentagem de notas a partir de 8? O que os dados permitem afirmar?
+\end{itens}
+
+\item Uma cidade observou que, nos meses com mais venda de sorvete, há mais afogamentos. É correto dizer que sorvete causa afogamentos? Que outra variável pode explicar os dois fatos?
+
+\item Uma escola perguntou em sua rede social se os estudantes gostam de usar a rede social; 92\% disseram que sim. Aponte dois problemas dessa amostra e proponha uma forma melhor de coletar os dados.
+
+\item Use a pesquisa da turma. Escolha uma variável quantitativa e apresente, em meia página: tabela, gráfico, média, mediana, desvio padrão e uma conclusão em linguagem simples.
+
+\end{exercicios}
+
+\nivel{3}{desafio}
+\begin{exercicios}[resume]
+\item Acrescenta-se a um conjunto, com valores não todos iguais, um novo valor igual à média. O que acontece com a média e com o desvio padrão? Justifique.
+
+\item Dados $x_1, x_2, \ldots, x_n$, considere $S(a)=(x_{1}-a)^{2}+(x_{2}-a)^{2}+\cdots +(x_{n}-a)^{2}$. Mostre que $S$ é uma função quadrática de $a$ e que seu mínimo ocorre quando $a$ é a média. Compare com o exercício 10 do encontro 11.
+
+\end{exercicios}

@@ -1,0 +1,278 @@
+\chapter{Funções exponencial e logarítmica}
+
+\encontro{Função exponencial}
+\objetivo{Modelar crescimento e decaimento por fator constante e resolver equações e inequações exponenciais.}
+
+\begin{roteiro}
+10 min & Aquecimento: quantas dobras em uma folha até passar de 1 metro? \\
+30 min & Teoria essencial \\
+20 min & Exemplos resolvidos \\
+35 min & Exercícios \\
+5 min & Fechamento e tarefa \\
+\end{roteiro}
+
+\subsection*{Teoria essencial}
+\conceito{Função exponencial.} $f(x)=a^{x}$, com $a>0$ e $a\ne 1$. O domínio é $\mathbb{R}$ e a imagem é $\mathopen{]}0, +\infty \mathclose{[}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[plano, xmin=-3.4, xmax=3.4, ymin=0, ymax=8.4, xtick={-3,...,3}, ytick={1,...,8}, xticklabels={,$-2$,$-1$,,$1$,$2$,}, yticklabels={,,,$4$,,,,$8$}, width=8cm, height=7.4cm]
+  \addplot[cor, very thick, domain=-3.2:3, samples=80] {2^x};
+  \addplot[corB, very thick, domain=-3:3.2, samples=80] {2^(-x)};
+  \addplot[only marks, mark=*, black] coordinates {(0,1)};
+  \node[font=\footnotesize] at (axis cs:0.45,1.95) {$(0,1)$};
+  \node[right, align=left, font=\footnotesize] at (axis cs:3,7.4) {$y=2^{x}$\\crescente};
+  \node[left, align=right, font=\footnotesize] at (axis cs:-3,7.4) {$y=\left(\frac12\right)^{x}$\\decrescente};
+\end{axis}
+\end{tikzpicture}
+\caption{As duas exponenciais passam por $(0,1)$ e nunca tocam o eixo $x$}
+\end{figure}
+
+\conceito{Afim ou exponencial?} Na afim, passos iguais em $x$ \textbf{somam} um valor fixo. Na exponencial, passos iguais em $x$ \textbf{multiplicam} por um fator fixo.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Modelo} & \textbf{Expressão} & \textbf{Significado} \\
+\midrule
+Crescimento & $N(t)=N_{0}\cdot (1+i)^{t}$ & $i$ é a taxa por período \\
+Decaimento & $N(t)=N_{0}\cdot (1-i)^{t}$ & $i$ é a taxa de perda por período \\
+Duplicação & $N(t)=N_{0}\cdot 2^{t/d}$ & $d$ é o tempo para dobrar \\
+Meia-vida & $N(t)=N_{0}\cdot 2^{-t/h}$ & $h$ é o tempo para cair à metade \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\conceito{Equações.} Escreva os dois lados na mesma base. Se $a^{u}=a^{v}$, então $u=v$.
+
+\conceito{Inequações.} Com base maior que 1, o sentido se mantém. Com base entre 0 e 1, o sentido se inverte.
+
+\conceito{O número $e$.} Vale aproximadamente 2,718. É a base mais usada no Cálculo, em modelos da forma $N(t)=N_{0}\cdot e^{kt}$.
+
+\subsection*{Exemplos resolvidos}
+\begin{exemplo}
+Resolva $4^{x}=32$.
+\solucao $2^{2x}=2^{5}$, então $2x=5$ e $x=\frac{5}{2}$.
+\end{exemplo}
+
+\begin{exemplo}
+Resolva $9^{x}-4\cdot 3^{x}+3=0$.
+\solucao Fazendo $y=3^{x}$, vem $y^{2}-4y+3=0$, com $y=1$ ou $y=3$. Logo $x=0$ ou $x=1$.
+\end{exemplo}
+
+\begin{exemplo}
+Uma cultura com 500 bactérias dobra a cada 3 horas. Quantas haverá em 12 horas?
+\solucao $N(t)=500\cdot 2^{t/3}$. $N(12)=500\cdot 2^{4}=8000$.
+\end{exemplo}
+
+\begin{exemplo}
+Resolva $\left(\frac{1}{2}\right)^{x}>8$.
+\solucao $\left(\frac{1}{2}\right)^{x}>\left(\frac{1}{2}\right)^{-3}$. A base está entre 0 e 1 e o sentido se inverte: $x<-3$.
+\end{exemplo}
+
+\subsection*{Exercícios}
+
+\nivel{1}{fixação}
+\begin{exercicios}
+\item Resolva:
+\par\nopagebreak
+\begin{itens}(4)
+  \task $2^{x}=64$;
+  \task $3^{x-1}=\frac{1}{27}$;
+  \task $25^{x}=125$;
+  \task $\left(\frac{1}{4}\right)^{x}=8$.
+\end{itens}
+
+\juntos
+\item Resolva:
+\par\nopagebreak
+\begin{itens}(2)
+  \task $3^{x}\le 81$;
+  \task $(0{,}5)^{x-1}<(0{,}5)^{3}$.
+\end{itens}
+
+\item Esboce os gráficos de $f(x)=2^{x}-1$ e $g(x)=\left(\frac{1}{2}\right)^{x}$. Indique a imagem de cada uma e a reta da qual o gráfico se aproxima.
+
+\end{exercicios}
+
+\nivel{2}{aplicação}
+\begin{exercicios}[resume]
+\item Um capital de R\$~2.000,00 rende 10\% ao ano, com juros compostos. Qual é o montante após 3 anos?
+
+\item O iodo-131 tem meia-vida de cerca de 8 dias. De uma amostra de 80 mg, quanto resta após 32 dias?
+
+\item Um carro de R\$~60.000,00 perde 20\% do valor a cada ano. Quanto vale após 3 anos?
+
+\item Resolva $4^{x}-10\cdot 2^{x}+16=0$.
+
+\item A função $f(x)=a\cdot b^{x}$ passa por $(0, 3)$ e $(2, 12)$, com $b>0$. Calcule $f(5)$.
+
+\item Resolva $2^{x+2}+2^{x}=40$.
+
+\end{exercicios}
+
+\nivel{3}{desafio}
+\begin{exercicios}[resume]
+\item Se $2^{x}+2^{-x}=3$, quanto vale $4^{x}+4^{-x}$?
+
+\item Uma planta aquática dobra de área a cada dia e cobre um lago em 30 dias. Em que dia ela cobria $\frac{1}{8}$ do lago? Em quantos dias duas plantas iguais, plantadas juntas, cobririam o lago?
+
+\item Se $3^{x}=4^{y}=12^{z}$, com $x$, $y$ e $z$ não nulos, mostre que $\frac{1}{z}=\frac{1}{x}+\frac{1}{y}$.
+
+\end{exercicios}
+
+\encontro{Logaritmos e função logarítmica}
+\objetivo{Tratar o logaritmo como expoente, usar suas propriedades e resolver problemas de tempo e escala.}
+
+\begin{roteiro}
+10 min & Correção da tarefa \\
+35 min & Teoria essencial \\
+20 min & Exemplos resolvidos \\
+30 min & Exercícios \\
+5 min & Fechamento e tarefa \\
+\end{roteiro}
+
+\subsection*{Teoria essencial}
+\conceito{Definição.} O logaritmo de $b$ na base $a$ é o expoente que se dá a $a$ para obter $b$:
+
+\[
+\log_{a} b=x\text{ equivale a }a^{x}=b\text{, com }a>0\text{, }a\ne 1\text{ e }b>0
+\]
+
+Sem base escrita, log significa base 10. O logaritmo natural, ln, tem base $e$.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Propriedade} & \textbf{Fórmula} \\
+\midrule
+Produto & $\log_{a}(bc)=\log_{a} b+\log_{a} c$ \\
+Quociente & $\log_{a}\left(\frac{b}{c}\right)=\log_{a} b-\log_{a} c$ \\
+Potência & $\log_{a}(b^{n})=n\cdot \log_{a} b$ \\
+Mudança de base & $\log_{a} b=\dfrac{\log b}{\log a}$\altalinha \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{atencao}
+$\log(b+c)$ não é $\log b+\log c$.
+\end{atencao}
+
+\conceito{Função logarítmica.} $f(x)=\log_{a} x$ tem domínio $\mathopen{]}0, +\infty \mathclose{[}$ e imagem $\mathbb{R}$. É crescente se $a>1$ e decrescente se $0<a<1$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[plano, xmin=-3, xmax=6, ymin=-3, ymax=6, xtick={-3,...,6}, ytick={-3,...,6}, width=7.8cm, height=7.8cm]
+  \addplot[cor, very thick, domain=-3:2.585, samples=80] {2^x};
+  \addplot[corB, very thick, domain=0.125:6, samples=160] {ln(x)/ln(2)};
+  \addplot[dashed, gray, domain=-3:6] {x};
+  \addplot[only marks, mark=*, cor] coordinates {(0,1)};
+  \addplot[only marks, mark=*, corB] coordinates {(1,0)};
+  \node[above left, font=\footnotesize] at (axis cs:0,1) {$(0,1)$};
+  \node[below right, font=\footnotesize] at (axis cs:1,0) {$(1,0)$};
+  \node[left, font=\footnotesize] at (axis cs:2.35,5.4) {$y=2^{x}$};
+  \node[right, font=\footnotesize] at (axis cs:6,2.58) {$y=\log_2 x$};
+  \node[right, font=\footnotesize, gray!60!black] at (axis cs:6,5.8) {$y=x$};
+\end{axis}
+\end{tikzpicture}
+\caption{O logaritmo é o reflexo da exponencial na reta $y=x$}
+\end{figure}
+
+\conceito{Equações e inequações.} Comece pela condição de existência: todo logaritmando deve ser positivo. Teste as respostas no final.
+
+\subsection*{Exemplos resolvidos}
+\begin{exemplo}
+Calcule $\log_{2} 32+\log_{3}\left(\frac{1}{9}\right)-\log 100$.
+\solucao $5+(-2)-2=1$.
+\end{exemplo}
+
+\begin{exemplo}
+Com $\log 2\approx 0{,}30$ e $\log 3\approx 0{,}48$, estime $\log 72$.
+\solucao $72=2^{3}\cdot 3^{2}$. Então $\log 72\approx 3\cdot 0{,}30+2\cdot 0{,}48=1{,}86$.
+\end{exemplo}
+
+\begin{exemplo}
+Resolva $\log_{2}(x-1)+\log_{2}(x+1)=3$.
+\solucao Condição: $x>1$. Juntando, $\log_{2}(x^{2}-1)=3$, então $x^{2}=9$. Só $x=3$ satisfaz a condição.
+\end{exemplo}
+
+\begin{exemplo}
+Em quantos anos um capital dobra a 8\% ao ano? Use $\log 2\approx 0{,}301$ e $\log 1{,}08\approx 0{,}0334$.
+\solucao De $1{,}08^{t}=2$, vem $t=\dfrac{\log 2}{\log 1{,}08}\approx\dfrac{0{,}301}{0{,}0334}\approx 9$ anos.
+\end{exemplo}
+
+\subsection*{Exercícios}
+Quando necessário, use $\log 2\approx 0{,}30$ e $\log 3\approx 0{,}48$.
+
+\nivel{1}{fixação}
+\begin{exercicios}
+\item Calcule:
+\par\nopagebreak
+\begin{itens}(4)
+  \task $\log_{5} 125$;
+  \task $\log_{4} 8$;
+  \task $\log_{1/3} 27$;
+  \task $\log_{2}\sqrt{2}$.
+\end{itens}
+
+\juntos
+\item Estime:
+\par\nopagebreak
+\begin{itens}(4)
+  \task $\log 12$;
+  \task $\log 5$;
+  \task $\log 0{,}6$;
+  \task $\log_{2} 3$.
+\end{itens}
+
+\juntos
+\item Determine o domínio:
+\par\nopagebreak
+\begin{itens}(3)
+  \task $f(x)=\log(2x-6)$;
+  \task $f(x)=\log_{3}(x^{2}-4)$;
+  \task $f(x)=\log_x (5-x)$.
+\end{itens}
+
+\juntos
+\item Resolva:
+\par\nopagebreak
+\begin{itens}(3)
+  \task $\log_{3}(2x-1)=2$;
+  \task $\log x+\log(x-3)=1$;
+  \task $(\log_{2} x)^{2}-5\,\log_{2} x+6=0$.
+\end{itens}
+
+\end{exercicios}
+
+\nivel{2}{aplicação}
+\begin{exercicios}[resume]
+\item O pH de uma solução é $-\log[\mathrm{H}^+]$. Calcule o pH quando $[\mathrm{H}^+]=2\cdot 10^{-5}$~mol/L.
+
+\item Uma aplicação rende 3\% ao mês, com juros compostos. Em quantos meses o valor triplica? Use $\log 1{,}03\approx 0{,}0128$.
+
+\item A energia liberada em um terremoto de magnitude $M$ é proporcional a $10^{1{,}5M}$. Quantas vezes a energia de um terremoto de magnitude 7 supera a de um de magnitude 5?
+
+\juntos
+\item Resolva:
+\par\nopagebreak
+\begin{itens}(2)
+  \task $\log_{2}(x-1)<3$;
+  \task $\log_{1/2} x\ge -2$.
+\end{itens}
+
+\item A temperatura de um café, em \textdegree{}C, após $t$ minutos é $T(t)=20+60\cdot 2^{-t/10}$. Em quanto tempo ele chega a 35~\textdegree{}C?
+
+\end{exercicios}
+
+\nivel{3}{desafio}
+\begin{exercicios}[resume]
+\item Quantos algarismos tem $2^{100}$? Use $\log 2\approx 0{,}30103$.
+
+\item Calcule o produto $\log_{2} 3\cdot \log_{3} 4\cdot \log_{4} 5\cdot \cdots \cdot \log_{63} 64$.
+
+\item Se $\log_{a} b=3$, quanto vale o logaritmo $\log_{ab}\dfrac{b}{a}$?
+
+\end{exercicios}

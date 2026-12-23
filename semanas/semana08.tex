@@ -1,0 +1,271 @@
+\chapter{Geometria espacial e trigonometria}
+
+\encontro{Geometria espacial}
+\objetivo{Calcular áreas e volumes e resolver problemas de capacidade, escala e otimização.}
+
+\begin{roteiro}
+10 min & Correção da tarefa \\
+30 min & Teoria essencial \\
+20 min & Exemplos resolvidos \\
+35 min & Exercícios \\
+5 min & Fechamento e tarefa \\
+\end{roteiro}
+
+\subsection*{Teoria essencial}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Sólido} & \textbf{Volume} & \textbf{Área} \\
+\midrule
+Prisma & $(\text{área da base})\cdot h$ & 2 bases $+$ faces laterais \\
+Paralelepípedo $a\times b\times c$ & $abc$ & $2(ab+ac+bc)$ \\
+Pirâmide & $\dfrac{(\text{área da base})\cdot h}{3}$ & base $+$ faces laterais\altalinha \\
+Cilindro & $\pi r^{2}h$ & $2\pi r^{2}+2\pi rh$ \\
+Cone & $\dfrac{\pi r^{2}h}{3}$ & $\pi r^{2}+\pi rg$\altalinha \\
+Esfera & $\dfrac{4\pi r^{3}}{3}$ & $4\pi r^{2}$\altalinha \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.62]
+  \fill[cor!10] (-2,0) arc (180:360:2 and 0.5) -- (2,4) arc (0:180:2 and 0.5) -- cycle;
+  \draw (-2,4) -- (-2,0) arc (180:360:2 and 0.5) -- (2,4); \draw[dashed] (2,0) arc (0:180:2 and 0.5); \draw (0,4) ellipse (2 and 0.5);
+  \draw[cor, thick] (0,4) -- node[above=-1pt, black] {$r$} (2,4); \draw[cor, thick, dashed] (0,4) -- node[left, black] {$h$} (0,0);
+  \node[font=\bfseries] at (0,-1.3) {Cilindro};
+  \begin{scope}[xshift=7cm]
+    \fill[cor!10] (-2,0) arc (180:360:2 and 0.5) -- (0,4) -- cycle;
+    \draw (0,4) -- (-2,0) arc (180:360:2 and 0.5) -- node[right] {$g$} (0,4); \draw[dashed] (2,0) arc (0:180:2 and 0.5);
+    \draw[cor, thick] (0,0) -- node[above=-1pt, black] {$r$} (2,0); \draw[cor, thick, dashed] (0,4) -- node[left, black] {$h$} (0,0);
+    \node[font=\bfseries] at (0,-1.3) {Cone};
+  \end{scope}
+  \begin{scope}[xshift=14cm]
+    \filldraw[fill=cor!10] (0,2) circle (2); \draw (-2,2) arc (180:360:2 and 0.5); \draw[dashed] (2,2) arc (0:180:2 and 0.5);
+    \draw[cor, thick] (0,2) -- node[above=-1pt, black] {$r$} (2,2);
+    \node[font=\bfseries] at (0,-1.3) {Esfera};
+  \end{scope}
+\end{tikzpicture}
+\caption{Raio $r$, altura $h$ e geratriz $g$. Se $h=2r$, o cone ocupa $1/3$ do cilindro e a esfera, $2/3$}
+\end{figure}
+
+\conceito{Relações úteis.} Diagonal do paralelepípedo: $d^{2}=a^{2}+b^{2}+c^{2}$. Geratriz do cone: $g^{2}=r^{2}+h^{2}$.
+
+\conceito{Escala.} Se os comprimentos são multiplicados por $k$, as áreas são multiplicadas por $k^{2}$ e os volumes por $k^{3}$.
+
+\conceito{Capacidade.} 1~dm$^{3}$ $=$ 1 litro, 1~m$^{3}$ $=$ 1000 litros e 1~cm$^{3}$ $=$ 1 mL.
+
+\conceito{Cavalieri.} Dois sólidos com a mesma altura e seções de mesma área em todos os níveis têm o mesmo volume.
+
+\subsection*{Exemplos resolvidos}
+\begin{exemplo}
+Uma cisterna cilíndrica tem raio de 1~m e altura de 2,5~m. Quantos litros comporta?
+\solucao $V=\pi \cdot 1^{2}\cdot 2{,}5\approx 7{,}85$~m$^{3}$, ou 7850 litros.
+\end{exemplo}
+
+\begin{exemplo}
+Um cone tem raio 6 cm e altura 8 cm. Calcule a geratriz, a área lateral e o volume.
+\solucao $g=\sqrt{36+64}=10$ cm. Área lateral: $\pi \cdot 6\cdot 10=60\pi$~cm$^{2}$. Volume: $\pi \cdot 36\cdot \frac{8}{3}=96\pi$~cm$^{3}$.
+\end{exemplo}
+
+\begin{exemplo}
+Uma maquete na escala $1:20$ tem um reservatório de 1,5 litro. Qual é a capacidade real?
+\solucao $1{,}5\cdot 20^{3}=1{,}5\cdot 8000=12000$ litros.
+\end{exemplo}
+
+\subsection*{Exercícios}
+
+\nivel{1}{fixação}
+\begin{exercicios}
+\item Um cubo tem aresta 5 cm. Calcule o volume, a área total e a diagonal.
+
+\item Um paralelepípedo mede 3 cm, 4 cm e 12 cm. Calcule o volume, a área total e a diagonal.
+
+\item Um prisma reto tem base hexagonal regular de lado 4 cm e altura 10 cm. Calcule o volume.
+
+\item Uma pirâmide regular tem base quadrada de lado 6 cm e altura 4 cm. Calcule o volume, a altura de uma face lateral e a área total.
+
+\item Uma esfera tem raio 3 cm. Calcule o volume e a área.
+
+\end{exercicios}
+
+\nivel{2}{aplicação}
+\begin{exercicios}[resume]
+\item Uma lata cilíndrica tem 10 cm de diâmetro e 12 cm de altura. Cabe nela 1 litro? Use $\pi \approx 3{,}14$.
+
+\item Um aquário tem base de 50 cm por 30 cm. Ao mergulhar uma pedra, o nível da água sobe de 30 cm para 32 cm. Qual é o volume da pedra?
+
+\item Um copo cônico, com o vértice para baixo, tem raio 4 cm e altura 12 cm. Há líquido até a metade da altura. Que fração do copo está cheia? Qual é o volume do líquido?
+
+\item Um silo é formado por um cilindro de raio 3~m e altura 8~m, com um cone de altura 2~m em cima. Calcule a capacidade em $\mathrm{m}^3$. Use $\pi \approx 3{,}14$.
+
+\item De uma folha de 30 cm por 20 cm, recortam-se quadrados de lado $x$ nos cantos e dobram-se as abas para formar uma caixa sem tampa. Escreva o volume $V(x)$, indique o domínio e calcule $V(4)$.
+
+\end{exercicios}
+
+\nivel{3}{desafio}
+\begin{exercicios}[resume]
+\item Uma esfera está inscrita em um cubo. Que fração do volume do cubo ela ocupa?
+
+\item Uma formiga anda sobre a superfície de um cubo de aresta 1, de um vértice até o vértice oposto. Qual é o comprimento do menor caminho?
+
+\item Um cubo pintado por fora é cortado em 27 cubinhos iguais. Quantos têm 3, 2, 1 e 0 faces pintadas? Generalize para $n^{3}$ cubinhos, com $n\ge 2$.
+
+\end{exercicios}
+
+\encontro{Trigonometria}
+\objetivo{Passar das razões no triângulo retângulo ao círculo trigonométrico e resolver problemas de engenharia e física.}
+
+\begin{roteiro}
+10 min & Correção da tarefa \\
+35 min & Teoria essencial \\
+20 min & Exemplos resolvidos \\
+30 min & Exercícios \\
+5 min & Fechamento do bloco 2 \\
+\end{roteiro}
+
+\subsection*{Teoria essencial}
+\conceito{No triângulo retângulo}
+
+\begin{itemize}
+  \item $\sen\alpha=\dfrac{\text{cateto oposto}}{\text{hipotenusa}}$
+  \item $\cos\alpha=\dfrac{\text{cateto adjacente}}{\text{hipotenusa}}$
+  \item $\tg\alpha=\dfrac{\text{cateto oposto}}{\text{cateto adjacente}}$
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+\textbf{Ângulo} & \textbf{$30^{\circ}$} & \textbf{$45^{\circ}$} & \textbf{$60^{\circ}$} \\
+\midrule
+Radianos & $\frac{\pi}{6}$ & $\frac{\pi}{4}$ & $\frac{\pi}{3}$ \\
+sen & $\frac{1}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\dfrac{\sqrt{3}}{2}$\altalinha \\
+cos & $\dfrac{\sqrt{3}}{2}$ & $\dfrac{\sqrt{2}}{2}$ & $\frac{1}{2}$\altalinha \\
+tg & $\dfrac{\sqrt{3}}{3}$ & 1 & $\sqrt{3}$\altalinha \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\conceito{Radianos.} $\pi$ rad $=$ $180^{\circ}$. Um radiano é o ângulo cujo arco tem o comprimento do raio.
+
+\conceito{No círculo de raio 1.} O ponto do ângulo $\alpha$ tem coordenadas $(\cos\alpha , \sen\alpha )$. Os sinais dependem do quadrante.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=2.5]
+  \draw[->, gray] (-1.25,0) -- (1.45,0); \draw[->, gray] (0,-1.25) -- (0,1.25);
+  \draw[dashed, gray] (1,-0.4) -- (1,1.1);
+  \draw[thick] (0,0) circle (1);
+  \draw (0,0) -- (1,{tan(40)});
+  \draw (0.24,0) arc (0:40:0.24) node[midway, right] {$\alpha$};
+  \draw[cor, line width=1.8pt] (0,0) -- node[below, black] {$\cos\alpha$} ({cos(40)},0);
+  \draw[corB, line width=1.8pt] ({cos(40)},0) -- node[left, black] {$\sen\alpha$} ({cos(40)},{sin(40)});
+  \draw[corC, line width=1.8pt] (1,0) -- node[right, black] {$\tg\alpha$} (1,{tan(40)});
+  \fill (40:1) circle (0.03);
+  \foreach \x/\y/\q in {0.45/1.12/1,-0.45/1.12/2,-0.45/-1.12/3,0.45/-1.12/4} \node[font=\footnotesize, gray!60!black] at (\x,\y) {\q.º quadrante};
+\end{tikzpicture}
+\caption{No círculo de raio 1, seno, cosseno e tangente são comprimentos}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Quadrante} & \textbf{sen} & \textbf{cos} & \textbf{tg} \\
+\midrule
+1º & $+$ & $+$ & $+$ \\
+2º & $+$ & $-$ & $-$ \\
+3º & $-$ & $-$ & $+$ \\
+4º & $-$ & $+$ & $-$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\conceito{Identidades}
+
+\begin{itemize}
+  \item $\sen^{2}\alpha +\cos^{2}\alpha =1$
+  \item $\tg\alpha =\dfrac{\sen\alpha}{\cos\alpha}$
+  \item $\sen(2\alpha )=2\cdot \sen\alpha \cdot \cos\alpha$
+\end{itemize}
+
+\conceito{Em qualquer triângulo de lados $a$, $b$, $c$, opostos aos ângulos $A$, $B$, $C$}
+
+\begin{itemize}
+  \item Lei dos cossenos: $a^{2}=b^{2}+c^{2}-2bc\cdot \cos A$
+  \item Lei dos senos: $\dfrac{a}{\sen A}=\dfrac{b}{\sen B}=\dfrac{c}{\sen C}$
+  \item Área $=$ $\dfrac{b\cdot c\cdot \sen A}{2}$
+\end{itemize}
+
+\conceito{Ondas.} $f(t)=A+B\cdot \sen(kt)$, com $B$ e $k$ positivos, oscila entre $A-B$ e $A+B$ e se repete a cada $\frac{2\pi}{k}$.
+
+\subsection*{Exemplos resolvidos}
+\begin{exemplo}
+A 60~m da base de um prédio, vê-se o topo sob um ângulo de $30^{\circ}$. Qual é a altura do prédio?
+\solucao $\tg 30^{\circ}=\frac{h}{60}$, então $h=60\cdot \dfrac{\sqrt{3}}{3}=20\sqrt{3}\approx 34{,}6$~m.
+\end{exemplo}
+
+\begin{exemplo}
+Dois lados de um triângulo medem 5 e 8 e formam um ângulo de $60^{\circ}$. Quanto mede o terceiro lado?
+\solucao $a^{2}=25+64-2\cdot 5\cdot 8\cdot \frac{1}{2}=49$. Logo $a=7$.
+\end{exemplo}
+
+\begin{exemplo}
+Se $\sen x=\frac{3}{5}$ e $x$ está no 2º quadrante, calcule $\cos x$ e $\tg x$.
+\solucao $\cos^{2} x=1-\frac{9}{25}=\frac{16}{25}$. No 2º quadrante, $\cos x=-\frac{4}{5}$ e $\tg x=-\frac{3}{4}$.
+\end{exemplo}
+
+\begin{exemplo}
+Resolva $\sen x=\frac{1}{2}$, com $0\le x<2\pi$.
+\solucao O seno é positivo no 1º e no 2º quadrantes: $x=\frac{\pi}{6}$ ou $x=\frac{5\pi}{6}$.
+\end{exemplo}
+
+\subsection*{Exercícios}
+
+\nivel{1}{fixação}
+\begin{exercicios}
+\item Converta:
+\par\nopagebreak
+\begin{itens}(2)
+  \task $150^{\circ}$ para radianos;
+  \task $\frac{7\pi}{4}$ rad para graus.
+\end{itens}
+
+\item Um triângulo retângulo tem hipotenusa 10 e um ângulo de $30^{\circ}$. Calcule os catetos.
+
+\juntos
+\item Calcule:
+\par\nopagebreak
+\begin{itens}(4)
+  \task $\sen 120^{\circ}$;
+  \task $\cos 225^{\circ}$;
+  \task $\tg 300^{\circ}$;
+  \task $\sen\left(\frac{7\pi}{6}\right)$.
+\end{itens}
+
+\item Se $\cos x=\frac{5}{13}$ e $x$ está no 4º quadrante, calcule $\sen x$ e $\tg x$.
+
+\end{exercicios}
+
+\nivel{2}{aplicação}
+\begin{exercicios}[resume]
+\item Um avião decola em linha reta com ângulo de $15^{\circ}$. Após percorrer 2000~m, a que altura está? Use $\sen 15^{\circ}\approx 0{,}26$.
+
+\item De um ponto do chão, vê-se o topo de uma torre sob $30^{\circ}$. Andando 40~m em direção à torre, o ângulo passa a $60^{\circ}$. Qual é a altura da torre?
+
+\item Em um triângulo, o lado oposto ao ângulo de $45^{\circ}$ mede 10. Quanto mede o lado oposto ao ângulo de $60^{\circ}$?
+
+\item Duas forças, de 6~N e 10~N, formam um ângulo de $60^{\circ}$. A resultante satisfaz $R^{2}=F_{1}^{2}+F_{2}^{2}+2F_{1}F_{2}\cdot \cos\theta$. Calcule $R$.
+
+\item A altura da maré, em metros, é $h(t)=3+2\cdot \sen\left(\dfrac{\pi t}{6}\right)$, com $t$ em horas. Determine a altura máxima, a mínima, o período e o primeiro instante de maré máxima.
+
+\item Resolva $2\,\sen^{2} x+\sen x-1=0$, com $0\le x<2\pi$.
+
+\end{exercicios}
+
+\nivel{3}{desafio}
+\begin{exercicios}[resume]
+\item Se $\sen x+\cos x=1{,}2$, calcule $\sen x\cdot \cos x$ e $\sen(2x)$.
+
+\item Calcule $\sen^{2} 1^{\circ}+\sen^{2} 2^{\circ}+\sen^{2} 3^{\circ}+\cdots +\sen^{2} 89^{\circ}$.
+
+\end{exercicios}

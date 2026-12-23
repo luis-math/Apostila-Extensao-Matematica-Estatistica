@@ -1,0 +1,64 @@
+% Apostila de Matemática e Estatística
+% Compile com pdfLaTeX, duas vezes (ou: latexmk -pdf apostila.tex)
+\documentclass[11pt, a4paper, oneside]{report}
+\input{preambulo}
+
+% ---------- Dados da capa: preencha entre as chaves ----------
+\newcommand{\titulo}{Apostila de Matemática e Estatística}
+\newcommand{\autores}{}
+\newcommand{\instituicao}{}
+\newcommand{\ano}{2027}
+
+% ---------- O que imprimir ----------
+% Versão do professor: deixe \gabaritotrue e \simuladotrue.
+% Versão do estudante: troque por \gabaritofalse e \simuladofalse.
+\newif\ifgabarito \gabaritotrue
+\newif\ifsimulado \simuladotrue
+
+\hypersetup{pdftitle={\titulo}, pdflang={pt-BR}}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  {\large\instituicao\par}
+  \vspace*{5cm}
+  {\color{cor}\rule{\linewidth}{1.5pt}\par}
+  \vspace{14pt}
+  {\Huge\bfseries\color{cor}\titulo\par}
+  \vspace{12pt}
+  {\color{cor}\rule{\linewidth}{1.5pt}\par}
+  \vspace{24pt}
+  {\Large Curso de extensão\par}
+  \vspace{6pt}
+  {\large 12 semanas, 24 encontros de 100 minutos\par}
+  \vfill
+  {\large\autores\par}
+  \vspace{12pt}
+  {\large\ano\par}
+\end{titlepage}
+
+\tableofcontents
+
+\input{semanas/apresentacao}
+
+\input{semanas/semana01}
+\input{semanas/semana02}
+\input{semanas/semana03}
+\input{semanas/semana04}
+\input{semanas/semana05}
+\input{semanas/semana06}
+\input{semanas/semana07}
+\input{semanas/semana08}
+\input{semanas/semana09}
+\input{semanas/semana10}
+\input{semanas/semana11}
+\input{semanas/semana12}
+
+\ifgabarito
+  \input{semanas/gabarito}
+\fi
+
+\input{semanas/referencias}
+
+\end{document}

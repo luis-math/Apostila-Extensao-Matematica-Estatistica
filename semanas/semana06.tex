@@ -1,0 +1,278 @@
+\chapter{Função modular e ponte para o Pré-Cálculo}
+
+\encontro{Módulo e função modular}
+\objetivo{Interpretar módulo como distância e resolver equações, inequações e gráficos modulares.}
+
+\begin{roteiro}
+10 min & Correção da tarefa \\
+30 min & Teoria essencial \\
+20 min & Exemplos resolvidos \\
+35 min & Exercícios \\
+5 min & Fechamento e tarefa \\
+\end{roteiro}
+
+\subsection*{Teoria essencial}
+\conceito{Definição.} $\lvert x\rvert =x$ se $x\ge 0$, e $\lvert x\rvert =-x$ se $x<0$.
+
+\conceito{Significado.} $\lvert x\rvert$ é a distância de $x$ até 0. $\lvert x-a\rvert$ é a distância entre $x$ e $a$. Essa leitura resolve muitos problemas sem conta.
+
+Para $k>0$:
+
+\begin{itemize}
+  \item $\lvert x\rvert =k$ equivale a $x=k$ ou $x=-k$.
+  \item $\lvert x\rvert <k$ equivale a $-k<x<k$.
+  \item $\lvert x\rvert >k$ equivale a $x<-k$ ou $x>k$.
+\end{itemize}
+
+\conceito{Função modular.} O gráfico de $f(x)=\lvert x\rvert$ tem forma de V, com vértice na origem. O de $g(x)=\lvert x-m\rvert +k$ é o mesmo V, com vértice em $(m, k)$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[plano, xmin=-4, xmax=7, ymin=0, ymax=6, xtick={-4,...,7}, ytick={1,...,6}, xticklabels={,,,,$0$,,,$3$,,,,}, width=10cm, height=6.2cm]
+  \addplot[cor, very thick] coordinates {(-4,4) (0,0) (5,5)};
+  \addplot[corB, very thick] coordinates {(-1.5,5.5) (3,1) (7,5)};
+  \addplot[only marks, mark=*, cor] coordinates {(0,0)};
+  \addplot[only marks, mark=*, corB] coordinates {(3,1)};
+  \node[below=2pt, font=\footnotesize] at (axis cs:3,1) {$(3,1)$};
+  \node[left, font=\footnotesize] at (axis cs:-4,4) {$f(x)=|x|$};
+  \node[right, font=\footnotesize] at (axis cs:7,5) {$g(x)=|x-3|+1$};
+\end{axis}
+\end{tikzpicture}
+\caption{O gráfico de $|x|$ deslocado 3 unidades para a direita e 1 para cima}
+\end{figure}
+
+\conceito{Gráfico de $y=\lvert f(x)\rvert$.} Desenhe $f$ e reflita para cima a parte que está abaixo do eixo $x$.
+
+\subsection*{Exemplos resolvidos}
+\begin{exemplo}
+Resolva $\lvert 2x-3\rvert =7$.
+\solucao $2x-3=7$ dá $x=5$. $2x-3=-7$ dá $x=-2$. $S=\{-2, 5\}$.
+\end{exemplo}
+
+\begin{exemplo}
+Resolva $\lvert x-4\rvert <3$.
+\solucao São os pontos a menos de 3 unidades de 4: $S=\mathopen{]}1, 7\mathclose{[}$.
+\end{exemplo}
+
+\begin{exemplo}
+Resolva $\lvert x-1\rvert +\lvert x+2\rvert =5$.
+\solucao Os pontos $-2$ e 1 dividem a reta em três partes:
+
+\begin{itemize}
+  \item $x<-2$: $-2x-1=5$, então $x=-3$, que serve.
+  \item $-2\le x\le 1$: a soma vale sempre 3. Não há solução.
+  \item $x>1$: $2x+1=5$, então $x=2$, que serve.
+\end{itemize}
+
+$S=\{-3, 2\}$.
+\end{exemplo}
+
+\subsection*{Exercícios}
+
+\nivel{1}{fixação}
+\begin{exercicios}
+\item Calcule:
+\par\nopagebreak
+\begin{itens}(3)
+  \task $\lvert -8\rvert +\lvert 3-5\rvert$;
+  \task $\lvert \sqrt{2}-2\rvert$;
+  \task $\lvert \pi -4\rvert$.
+\end{itens}
+
+\juntos
+\item Resolva:
+\par\nopagebreak
+\begin{itens}(2)
+  \task $\lvert x+3\rvert =5$;
+  \task $\lvert 3x-1\rvert =\lvert x+5\rvert$;
+  \task $\lvert x-2\rvert =2x-7$;
+  \task $\lvert x\rvert ^{2}-5\lvert x\rvert +6=0$.
+\end{itens}
+
+\juntos
+\item Resolva:
+\par\nopagebreak
+\begin{itens}(2)
+  \task $\lvert x-1\rvert \le 4$;
+  \task $\lvert 2x+1\rvert >5$.
+\end{itens}
+
+\item Esboce $f(x)=\lvert x-2\rvert -1$ e indique vértice, zeros e imagem.
+
+\end{exercicios}
+
+\nivel{2}{aplicação}
+\begin{exercicios}[resume]
+\item Um parafuso deve ter diâmetro de 12,00 mm, com tolerância de 0,05 mm. Escreva a condição com módulo. Uma peça de 12,06 mm é aceita?
+
+\item Para quais valores de $x$ vale $\sqrt{(x-3)^{2}}=x-3$?
+
+\item Em uma estrada, há cidades nos quilômetros 10 e 50. Em quais pontos a soma das distâncias até as duas cidades é 60 km?
+
+\item Resolva $\lvert x^{2}-5x\rvert =6$.
+
+\item Esboce $y=\lvert x^{2}-4\rvert$ e diga quantas soluções tem $\lvert x^{2}-4\rvert =k$, conforme o valor de $k$.
+
+\end{exercicios}
+
+\nivel{3}{desafio}
+\begin{exercicios}[resume]
+\item Qual é o menor valor de $\lvert x-1\rvert +\lvert x-4\rvert +\lvert x-9\rvert$? Para qual $x$ ele ocorre? Guarde a resposta para comparar com a mediana, na Semana 11.
+
+\item Desenhe a região do plano em que $\lvert x\rvert +\lvert y\rvert \le 4$ e calcule sua área.
+
+\end{exercicios}
+
+\encontro{Ponte para o Pré-Cálculo}
+\objetivo{Reunir as ideias sobre funções exigidas nos primeiros períodos: domínio, composição, inversa, transformações e taxa de variação.}
+
+\begin{roteiro}
+10 min & Correção da tarefa \\
+35 min & Teoria essencial \\
+20 min & Exemplos resolvidos \\
+30 min & Exercícios \\
+5 min & Fechamento e tarefa \\
+\end{roteiro}
+
+\subsection*{Teoria essencial}
+\conceito{Domínio.} Exclua o que não faz sentido em $\mathbb{R}$: denominador zero, raiz de índice par de número negativo e logaritmo de número não positivo.
+
+\conceito{Composta.} $(f\circ g)(x)=f(g(x))$. Primeiro age $g$, depois $f$. A ordem importa.
+
+\conceito{Inversa.} Se $f$ é bijetora, $f^{-1}$ desfaz o que $f$ faz. Para encontrá-la, escreva $y=f(x)$, troque $x$ por $y$ e isole $y$.
+
+\conceito{Transformações do gráfico de $y=f(x)$, com $c>0$}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Nova função} & \textbf{Efeito no gráfico} \\
+\midrule
+$f(x)+c$ & Sobe $c$ unidades \\
+$f(x-c)$ & Anda $c$ unidades para a direita \\
+$f(x+c)$ & Anda $c$ unidades para a esquerda \\
+$-f(x)$ & Reflete no eixo $x$ \\
+$f(-x)$ & Reflete no eixo $y$ \\
+$c\cdot f(x)$ & Multiplica as alturas por $c$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\conceito{Paridade.} $f$ é par se $f(-x)=f(x)$, com simetria no eixo $y$. $f$ é ímpar se $f(-x)=-f(x)$, com simetria na origem.
+
+\conceito{Taxa média de variação.} Entre $a$ e $b$, ela é a inclinação da reta que une os dois pontos do gráfico:
+
+\[
+\text{taxa média}=\frac{f(b)-f(a)}{b-a}
+\]
+
+Quando $b$ se aproxima de $a$, essa taxa se aproxima da \textbf{taxa instantânea}. É a ideia central da derivada.
+
+\subsection*{Exemplos resolvidos}
+\begin{exemplo}
+Domínio de $f(x)=\dfrac{\sqrt{x-2}}{x-5}$.
+\solucao A raiz pede $x\ge 2$ e o denominador pede $x\ne 5$. $D=\mathopen{[}2, +\infty \mathclose{[}-\{5\}$.
+\end{exemplo}
+
+\begin{exemplo}
+Sejam $f(x)=2x+1$ e $g(x)=x^{2}$. Calcule $f\circ g$ e $g\circ f$.
+\solucao $f(g(x))=2x^{2}+1$ e $g(f(x))=(2x+1)^{2}=4x^{2}+4x+1$.
+\end{exemplo}
+
+\begin{exemplo}
+Encontre a inversa de $f(x)=\dfrac{2x+1}{x-3}$.
+\solucao Trocando: $x=\dfrac{2y+1}{y-3}$. Então $xy-3x=2y+1$ e $y(x-2)=3x+1$. Logo $f^{-1}(x)=\dfrac{3x+1}{x-2}$.
+\end{exemplo}
+
+\begin{exemplo}
+Taxa média de $f(x)=x^{2}$ entre 3 e $3+h$.
+\solucao $\dfrac{(3+h)^{2}-9}{h}=\dfrac{6h+h^{2}}{h}=6+h$, para $h\ne 0$.
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{$h$} & \textbf{1} & \textbf{0,1} & \textbf{0,01} & \textbf{0,001} \\
+\midrule
+Taxa média & 7 & 6,1 & 6,01 & 6,001 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A taxa se aproxima de 6. No Cálculo, dizemos que a derivada de $x^{2}$ em $x=3$ é 6.
+\end{exemplo}
+
+\subsection*{Exercícios}
+
+\nivel{1}{fixação}
+\begin{exercicios}
+\item Determine o domínio:
+\par\nopagebreak
+\begin{itens}(3)
+  \task $\sqrt{9-x^{2}}$;
+  \task $\dfrac{1}{x^{2}-x}$;
+  \task $\dfrac{\log(x-1)}{\sqrt{4-x}}$.
+\end{itens}
+
+\item Sejam $f(x)=3x-2$ e $g(x)=x^{2}+1$. Calcule $f(g(2))$, $g(f(2))$, $f(g(x))$ e $g(f(x))$.
+
+\juntos
+\item Encontre a inversa:
+\par\nopagebreak
+\begin{itens}(3)
+  \task $f(x)=5x-4$;
+  \task $f(x)=2^{x}+1$;
+  \task $f(x)=\dfrac{x+1}{x-2}$.
+\end{itens}
+
+\juntos
+\item Descreva como obter cada gráfico a partir de $y=x^{2}$:
+\par\nopagebreak
+\begin{itens}(3)
+  \task $y=(x-3)^{2}$;
+  \task $y=x^{2}+2$;
+  \task $y=-(x+1)^{2}+4$.
+\end{itens}
+
+\end{exercicios}
+
+\nivel{2}{aplicação}
+\begin{exercicios}[resume]
+\item Calcule a taxa média de variação:
+\par\nopagebreak
+\begin{itens}(1)
+  \task $f(x)=5x-1$ em $\mathopen{[}2, 7\mathclose{]}$;
+  \task $f(x)=x^{2}$ em $\mathopen{[}1, 4\mathclose{]}$;
+  \task $f(x)=2^{x}$ em $\mathopen{[}0, 3\mathclose{]}$.
+\end{itens}
+
+\item Um objeto cai e percorre $s(t)=5t^{2}$ metros em $t$ segundos. Calcule a velocidade média entre 2~s e 3~s, entre 2~s e 2,1~s e entre 2~s e 2,01~s. Qual parece ser a velocidade no instante 2~s?
+
+\item Para $f(x)=\frac{1}{x}$, simplifique $\dfrac{f(x+h)-f(x)}{h}$.
+
+\juntos
+\item De qual valor cada expressão se aproxima? Simplifique antes.
+\par\nopagebreak
+\begin{itens}(2)
+  \task $\dfrac{x^{2}-4}{x-2}$, quando $x$ se aproxima de 2;
+  \task $\dfrac{\sqrt{x+9}-3}{x}$, quando $x$ se aproxima de 0.
+\end{itens}
+
+\juntos
+\item Classifique em par, ímpar ou nenhuma das duas:
+\par\nopagebreak
+\begin{itens}(3)
+  \task $x^{3}-x$;
+  \task $x^{2}+\lvert x\rvert$;
+  \task $x^{2}+x$.
+\end{itens}
+
+\end{exercicios}
+
+\nivel{3}{desafio}
+\begin{exercicios}[resume]
+\item Seja $f(x)=\dfrac{1}{1-x}$. Calcule $f(f(f(x)))$. Depois, determine o resultado de aplicar $f$ 2027 vezes, começando em $x=2$.
+
+\item Uma função satisfaz $f(x)+2f\left(\frac{1}{x}\right)=3x$ para todo $x\ne 0$. Calcule $f(2)$.
+
+\end{exercicios}

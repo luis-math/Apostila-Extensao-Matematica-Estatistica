@@ -1,0 +1,237 @@
+\chapter{Probabilidade}
+
+\encontro{Espaço amostral, eventos e união}
+\objetivo{Descrever experimentos aleatórios e calcular probabilidades com contagem, união e complementar.}
+
+\begin{roteiro}
+15 min & Experimento: cada dupla lança dois dados 36 vezes e registra as somas \\
+25 min & Teoria essencial \\
+20 min & Exemplos resolvidos e comparação com o experimento \\
+35 min & Exercícios \\
+5 min & Fechamento e tarefa \\
+\end{roteiro}
+
+\subsection*{Teoria essencial}
+\conceito{Espaço amostral $(\Omega )$.} Conjunto de todos os resultados possíveis. \textbf{Evento} é um subconjunto de $\Omega$.
+
+\conceito{Probabilidade em espaço equiprovável.} Quando todos os resultados têm a mesma chance:
+
+\[
+P(A)=\frac{n(A)}{n(\Omega )}
+\]
+
+\conceito{Propriedades}
+
+\begin{itemize}
+  \item $0\le P(A)\le 1$
+  \item Complementar: $P(\text{não }A)=1-P(A)$
+  \item União: $P(A\cup B)=P(A)+P(B)-P(A\cap B)$
+  \item Se $A$ e $B$ não podem ocorrer juntos, $P(A\cup B)=P(A)+P(B)$
+\end{itemize}
+
+\conceito{Frequência e probabilidade.} Em muitas repetições, a frequência relativa tende a se aproximar da probabilidade. Em poucas repetições, desvios grandes são normais.
+
+\begin{atencao}
+Nem todo espaço amostral é equiprovável. A soma de dois dados vai de 2 a 12, mas a soma 7 é seis vezes mais provável que a soma 2.
+\end{atencao}
+
+\subsection*{Exemplos resolvidos}
+\begin{exemplo}
+Dois dados são lançados. Qual é a probabilidade de soma 8?
+\solucao Há 36 pares ordenados. Servem $(2, 6)$, $(3, 5)$, $(4, 4)$, $(5, 3)$ e $(6, 2)$. $P=\frac{5}{36}$.
+\end{exemplo}
+
+\begin{exemplo}
+De um baralho de 52 cartas, retira-se uma. Qual é a probabilidade de ser rei ou copas?
+\solucao $\frac{4}{52}+\frac{13}{52}-\frac{1}{52}=\frac{16}{52}=\frac{4}{13}$. O rei de copas foi contado duas vezes, por isso se subtrai $\frac{1}{52}$.
+\end{exemplo}
+
+\begin{exemplo}
+Três moedas são lançadas. Qual é a probabilidade de pelo menos uma cara?
+\solucao $1-P(\text{nenhuma cara})=1-\frac{1}{8}=\frac{7}{8}$.
+\end{exemplo}
+
+\begin{exemplo}
+Uma urna tem 5 bolas vermelhas e 3 azuis. Retiram-se 2 ao mesmo tempo. Qual é a probabilidade de as duas serem vermelhas?
+\solucao $\dfrac{C(5, 2)}{C(8, 2)}=\frac{10}{28}=\frac{5}{14}$.
+\end{exemplo}
+
+\subsection*{Exercícios}
+
+\nivel{1}{fixação}
+\begin{exercicios}
+\item Um dado é lançado. Calcule a probabilidade de sair:
+\par\nopagebreak
+\begin{itens}(1)
+  \task múltiplo de 3;
+  \task número maior que 4;
+  \task número diferente de 6.
+\end{itens}
+
+\item Um cartão é sorteado entre os numerados de 1 a 20. Qual é a probabilidade de ser par ou múltiplo de 5?
+
+\item Lançam-se duas moedas e um dado. Quantos resultados tem o espaço amostral? Qual é a probabilidade de duas caras e número par?
+
+\juntos
+\item Dois dados são lançados. Calcule a probabilidade de:
+\par\nopagebreak
+\begin{itens}(3)
+  \task soma 7;
+  \task produto ímpar;
+  \task números iguais.
+\end{itens}
+
+\end{exercicios}
+
+\nivel{2}{aplicação}
+\begin{exercicios}[resume]
+\item Em uma turma de 30 pessoas, 18 jogam futebol, 12 jogam vôlei e 7 jogam os dois. Sorteando uma pessoa, calcule a probabilidade de ela:
+\par\nopagebreak
+\begin{itens}(1)
+  \task jogar pelo menos um esporte;
+  \task não jogar nenhum;
+  \task jogar só futebol.
+\end{itens}
+
+\item Suponha que os 12 meses de nascimento são igualmente prováveis. Entre 3 pessoas, qual é a probabilidade de pelo menos duas terem nascido no mesmo mês?
+
+\item Em um lote de 10 peças, 3 são defeituosas. Escolhem-se 2 ao acaso. Qual é a probabilidade de nenhuma ser defeituosa? E de pelo menos uma ser?
+
+\item Um dardo atinge ao acaso um alvo circular de raio 10 cm. Qual é a probabilidade de cair no círculo central, de raio 2 cm?
+
+\item Sorteia-se um anagrama da palavra LIVRO. Qual é a probabilidade de ele começar por vogal?
+
+\end{exercicios}
+
+\nivel{3}{desafio}
+\begin{exercicios}[resume]
+\item Duas pessoas chegam a um lugar em instantes aleatórios entre 12~h e 13~h. Cada uma espera 15 minutos e vai embora. Qual é a probabilidade de se encontrarem? Sugestão: represente os instantes em um quadrado de lado 60.
+
+\item Escolhem-se ao acaso 3 vértices de um hexágono regular. Qual é a probabilidade de formarem um triângulo equilátero?
+
+\item Um dado é lançado 3 vezes. Qual é a probabilidade de os resultados saírem em ordem estritamente crescente?
+
+\end{exercicios}
+
+\encontro{Probabilidade condicional, independência e oficina}
+\objetivo{Atualizar probabilidades com novas informações e reconhecer eventos independentes.}
+
+\begin{roteiro}
+10 min & Correção da tarefa \\
+25 min & Teoria essencial \\
+20 min & Exemplos resolvidos \\
+20 min & Exercícios de nível 1 e 2 \\
+20 min & Oficina, com simulação do problema das três portas \\
+5 min & Fechamento e tarefa \\
+\end{roteiro}
+
+\subsection*{Teoria essencial}
+\conceito{Probabilidade condicional.} Chance de $A$, sabendo que $B$ ocorreu. O espaço amostral se reduz a $B$:
+
+\[
+P(A\mid B)=\frac{P(A\cap B)}{P(B)}\text{, com }P(B)>0
+\]
+
+\conceito{Regra do produto.} $P(A\cap B)=P(B)\cdot P(A\mid B)$. Na árvore de possibilidades, multiplique ao longo do ramo e some os ramos que interessam.
+
+\conceito{Independência.} $A$ e $B$ são independentes quando um não altera a chance do outro: $P(A\cap B)=P(A)\cdot P(B)$.
+
+\conceito{Repetições independentes (binomial).} Em $n$ tentativas, com chance $p$ de sucesso em cada uma:
+
+\[
+P(\text{exatamente }k\text{ sucessos})=C(n, k)\cdot p^{k}\cdot (1-p)^{n-k}
+\]
+
+\conceito{Valor esperado.} Soma de cada valor multiplicado por sua probabilidade. É a média a longo prazo.
+
+\begin{atencao}
+$P(A\mid B)$ e $P(B\mid A)$ são diferentes. O exemplo 2 mostra o tamanho da confusão.
+\end{atencao}
+
+\subsection*{Exemplos resolvidos}
+\begin{exemplo}[Tabela de dupla entrada]
+Duzentos estudantes responderam a uma pesquisa.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Etapa} & \textbf{Trabalha} & \textbf{Não trabalha} & \textbf{Total} \\
+\midrule
+Ensino médio & 30 & 70 & 100 \\
+Universidade & 60 & 40 & 100 \\
+Total & 90 & 110 & 200 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\solucao $P(\text{trabalha})=\frac{90}{200}=45\%$. $P(\text{trabalha}\mid \text{universidade})=\frac{60}{100}=60\%$. $P(\text{universidade}\mid \text{trabalha})=\frac{60}{90}=\frac{2}{3}$.
+\end{exemplo}
+
+\begin{exemplo}[Filtro de spam]
+Em certa caixa de entrada, 2\% das mensagens são golpes. O filtro acusa 95\% dos golpes e, por engano, 10\% das mensagens legítimas. Uma mensagem foi acusada. Qual é a chance de ser golpe?
+\solucao Pense em 10000 mensagens: 200 golpes, dos quais 190 são acusados, e 9800 legítimas, das quais 980 são acusadas. A chance é $\dfrac{190}{190+980}\approx 16\%$. Como golpes são raros, a maioria dos alertas é falsa.
+\end{exemplo}
+
+\begin{exemplo}
+Uma prova tem 5 questões com 4 alternativas cada. Quem chuta tudo acerta exatamente 2 com que probabilidade?
+\solucao $C(5, 2)\cdot \left(\frac{1}{4}\right)^{2}\cdot \left(\frac{3}{4}\right)^{3}=\frac{270}{1024}\approx 26{,}4\%$.
+\end{exemplo}
+
+\subsection*{Exercícios}
+
+\nivel{1}{fixação}
+\begin{exercicios}
+\item Um dado é lançado. Calcule:
+\par\nopagebreak
+\begin{itens}(2)
+  \task $P(\text{sair 6}\mid \text{saiu par})$;
+  \task $P(\text{sair primo}\mid \text{saiu ímpar})$.
+\end{itens}
+
+\item $A$ e $B$ são independentes, com $P(A)=0{,}4$ e $P(B)=0{,}5$. Calcule $P(A\cap B)$ e $P(A\cup B)$.
+
+\item Na tabela do exemplo 1, calcule $P(\text{ensino médio}\mid \text{não trabalha})$. Os eventos ``trabalha'' e ``universidade'' são independentes?
+
+\end{exercicios}
+
+\nivel{2}{aplicação}
+\begin{exercicios}[resume]
+\item Uma urna tem 4 bolas brancas e 6 pretas. Retiram-se 2, uma após a outra, sem reposição. Calcule a probabilidade de:
+\par\nopagebreak
+\begin{itens}(1)
+  \task duas brancas;
+  \task cores diferentes;
+  \task a segunda ser branca.
+\end{itens}
+
+\juntos
+\item A máquina A produz 60\% das peças, com 2\% de defeitos. A máquina B produz 40\%, com 5\% de defeitos.
+\par\nopagebreak
+\begin{itens}(1)
+  \task Qual é a porcentagem total de defeitos?
+  \task Se uma peça é defeituosa, qual é a chance de ter vindo de B?
+\end{itens}
+
+\item Um sensor detecta 90\% dos vazamentos e dispara por engano em 5\% dos dias sem vazamento. Há vazamento em 1\% dos dias. O sensor disparou. Qual é a chance de haver vazamento?
+
+\juntos
+\item Uma jogadora acerta 80\% dos lances livres. Em 3 lances independentes, calcule a probabilidade de:
+\par\nopagebreak
+\begin{itens}(2)
+  \task exatamente 2 acertos;
+  \task pelo menos 1 acerto.
+\end{itens}
+
+\item Uma rifa tem 200 bilhetes a R\$~5,00 cada e um prêmio de R\$~600,00. Qual é o ganho esperado de quem compra um bilhete?
+
+\end{exercicios}
+
+\subsubsection*{Oficina}
+\begin{exercicios}[resume]
+\item Em um jogo há três portas e um prêmio atrás de uma delas. Você escolhe uma porta. O apresentador, que sabe onde está o prêmio, abre outra porta, sem prêmio, e oferece a troca. Vale a pena trocar? Simule 30 rodadas e depois justifique.
+
+\item Uma família tem dois filhos. Suponha que menino e menina são igualmente prováveis. Sabendo que pelo menos um é menina, qual é a probabilidade de serem duas meninas?
+
+\item Ana e Bia lançam uma moeda alternadamente. Vence quem tirar a primeira cara. Ana começa. Qual é a probabilidade de Ana vencer?
+
+\item A previsão indica 70\% de chance de chuva no sábado e 70\% no domingo. Um colega concluiu que há 140\% de chance de chover no fim de semana. Explique o erro e calcule a chance correta, supondo independência.
+
+\end{exercicios}

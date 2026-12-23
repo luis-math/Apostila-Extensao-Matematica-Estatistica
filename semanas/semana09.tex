@@ -1,0 +1,239 @@
+\chapter{Análise combinatória}
+
+\encontro{Princípio multiplicativo e permutações}
+\objetivo{Contar sem listar, organizando as escolhas em etapas.}
+
+\begin{roteiro}
+10 min & Aquecimento: quantas senhas de 4 dígitos existem? E sem repetir dígito? \\
+30 min & Teoria essencial \\
+20 min & Exemplos resolvidos \\
+35 min & Exercícios \\
+5 min & Fechamento e tarefa \\
+\end{roteiro}
+
+\subsection*{Teoria essencial}
+\conceito{Princípio multiplicativo.} Se uma decisão tem $m$ opções e, para cada uma, a seguinte tem $n$ opções, há $m\cdot n$ maneiras de tomar as duas.
+
+\conceito{Princípio aditivo.} Se os casos não têm elementos em comum, some as contagens.
+
+\conceito{Como organizar a contagem}
+
+\begin{enumerate}
+  \item Imagine-se construindo o objeto, uma etapa de cada vez.
+  \item Comece pela etapa com mais restrições.
+  \item Se o número de opções depender da escolha anterior, separe em casos.
+  \item Se for mais fácil, conte tudo e subtraia o que não serve.
+\end{enumerate}
+
+\conceito{Fatorial.} $n!=n\cdot (n-1)\cdot \cdots \cdot 2\cdot 1$, com $0!=1$.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Situação} & \textbf{Fórmula} \\
+\midrule
+Permutação de $n$ objetos distintos & $n!$ \\
+Arranjo: escolher $p$ de $n$, com ordem & $\dfrac{n!}{(n-p)!}$\altalinha \\
+Permutação com repetições $a$, $b$, $c$ & $\dfrac{n!}{a!\cdot b!\cdot c!}$\altalinha \\
+Permutação circular de $n$ objetos & $(n-1)!$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\conceito{Casa dos pombos.} Se $n+1$ objetos são colocados em $n$ caixas, alguma caixa recebe pelo menos dois.
+
+\subsection*{Exemplos resolvidos}
+\begin{exemplo}
+Uma senha tem 3 letras, entre 26, seguidas de 2 algarismos. Quantas senhas existem, com repetição permitida?
+\solucao $26^{3}\cdot 10^{2}=1{.}757{.}600$.
+\end{exemplo}
+
+\begin{exemplo}
+Quantos números pares de três algarismos distintos se formam com 1, 2, 3, 4, 5 e 6?
+\solucao Comece pela restrição: o último algarismo tem 3 opções. Restam 5 e 4 opções para os outros. Total: $3\cdot 5\cdot 4=60$.
+\end{exemplo}
+
+\begin{exemplo}
+Quantos anagramas tem ARARA?
+\solucao São 5 letras, com A três vezes e R duas vezes: $\dfrac{5!}{3!\cdot 2!}=10$.
+\end{exemplo}
+
+\begin{exemplo}
+Em quantos anagramas de LIVRO as vogais ficam juntas?
+\solucao Trate IO como um bloco: são 4 objetos, $4!=24$ ordens. Dentro do bloco há 2 ordens. Total: 48.
+\end{exemplo}
+
+\subsection*{Exercícios}
+
+\nivel{1}{fixação}
+\begin{exercicios}
+\item Com 4 calças, 6 camisas e 3 pares de tênis, quantos trajes diferentes podem ser montados?
+
+\juntos
+\item \par\nopagebreak
+\begin{itens}(2)
+  \task Calcule $\dfrac{8!}{6!}$.
+  \task Resolva $\dfrac{(n+1)!}{n!}=12$.
+\end{itens}
+
+\juntos
+\item Quantos anagramas tem cada palavra?
+\par\nopagebreak
+\begin{itens}(1)
+  \task ROMA;
+  \task BANANA;
+  \task ESTATISTICA (sem acento).
+\end{itens}
+
+\item Quantos números de três algarismos distintos existem? Quantos deles são ímpares?
+
+\end{exercicios}
+
+\nivel{2}{aplicação}
+\begin{exercicios}[resume]
+\item As placas de veículos do padrão Mercosul no Brasil seguem o modelo LLLNLNN, com 4 letras e 3 algarismos. Quantas combinações esse modelo permite?
+
+\item Cinco pessoas formam uma fila. Em quantas filas Ana e Beto ficam juntos? Em quantas ficam separados?
+
+\item De quantas maneiras seis pessoas podem se sentar em volta de uma mesa redonda, contando apenas a posição relativa?
+
+\item Quantos números pares de quatro algarismos distintos se formam com 0, 1, 2, 3, 4 e 5?
+
+\item Oito atletas disputam uma final. De quantas maneiras podem ser distribuídos ouro, prata e bronze?
+
+\item Uma bandeira tem 4 listras. Há 5 cores, e listras vizinhas devem ter cores diferentes. Quantas bandeiras são possíveis?
+
+\end{exercicios}
+
+\nivel{3}{desafio}
+\begin{exercicios}[resume]
+\item Quantos divisores positivos tem 720? Quantos deles são pares?
+
+\juntos
+\item \par\nopagebreak
+\begin{itens}(1)
+  \task Mostre que, entre 13 pessoas, pelo menos duas fazem aniversário no mesmo mês.
+  \task Quantas pessoas garantem que cinco delas nasceram no mesmo mês?
+\end{itens}
+
+\item Com quantos zeros termina o número $100!$?
+
+\end{exercicios}
+
+\encontro{Combinações e oficina olímpica}
+\objetivo{Distinguir contagens com e sem ordem e praticar problemas de olimpíada em grupo.}
+
+\begin{roteiro}
+10 min & Correção da tarefa \\
+25 min & Teoria essencial \\
+15 min & Exemplos resolvidos \\
+20 min & Exercícios de nível 1 e 2 \\
+25 min & Oficina olímpica, em trios \\
+5 min & Fechamento e tarefa \\
+\end{roteiro}
+
+\subsection*{Teoria essencial}
+\conceito{Combinação.} Número de maneiras de escolher $p$ objetos entre $n$, sem considerar a ordem:
+
+\[
+C(n, p)=\frac{n!}{p!\cdot (n-p)!}
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=9mm and 4mm, >=Latex,
+  perg/.style={draw, rounded corners, inner sep=6pt},
+  resp/.style={draw=cor, thick, fill=cor!10, rounded corners, align=center, inner sep=6pt}]
+  \node[perg] (o) at (0,0) {A ordem importa?};
+  \node[perg] (t) at (-3,-1.6) {Usa todos os objetos?};
+  \node[resp] (c) at (4,-1.6) {\textbf{Combinação}\\[2pt]$\dfrac{n!}{p!\,(n-p)!}$};
+  \node[resp] (p) at (-5,-3.7) {\textbf{Permutação}\\[2pt]$n!$};
+  \node[resp] (a) at (-1,-3.7) {\textbf{Arranjo}\\[2pt]$\dfrac{n!}{(n-p)!}$};
+  \draw[->] (o) -| node[near start, above, font=\footnotesize] {sim} (t);
+  \draw[->] (o) -| node[near start, above, font=\footnotesize] {não} (c);
+  \draw[->] (t) -- node[left, font=\footnotesize] {sim} (p);
+  \draw[->] (t) -- node[right, font=\footnotesize] {não} (a);
+\end{tikzpicture}
+\caption{Escolha da técnica para objetos distintos, sem repetição}
+\end{figure}
+
+\conceito{Teste rápido.} Troque dois elementos escolhidos de lugar. O resultado mudou? Então a ordem importa.
+
+\conceito{Propriedades}
+
+\begin{itemize}
+  \item $C(n, p)=C(n, n-p)$: escolher quem entra é escolher quem fica fora.
+  \item $C(n, p)+C(n, p+1)=C(n+1, p+1)$: relação de Stifel, que gera o triângulo de Pascal.
+  \item $C(n, 0)+C(n, 1)+\cdots +C(n, n)=2^{n}$: total de subconjuntos.
+\end{itemize}
+
+\conceito{Binômio de Newton.} Em $(a+b)^{n}$, o coeficiente de $a^{n-p}$ $b^{p}$ é $C(n, p)$.
+
+\conceito{Soluções inteiras.} O número de soluções de $x_{1}+x_{2}+\cdots +x_{k}=n$, em inteiros não negativos, é $C(n+k-1, k-1)$.
+
+\subsection*{Exemplos resolvidos}
+\begin{exemplo}
+Entre 6 mulheres e 4 homens, quantas comissões de 5 pessoas têm exatamente 2 homens?
+\solucao $C(4, 2)\cdot C(6, 3)=6\cdot 20=120$.
+\end{exemplo}
+
+\begin{exemplo}
+Com as mesmas pessoas, quantas comissões de 5 têm pelo menos 1 homem?
+\solucao Total menos as que não têm homem: $C(10, 5)-C(6, 5)=252-6=246$.
+\end{exemplo}
+
+\begin{exemplo}
+Quantas soluções naturais tem $x+y+z=7$?
+\solucao Represente 7 unidades por bolinhas e as separações por 2 barras. É só escolher a posição das barras entre 9 lugares: $C(9, 2)=36$.
+\end{exemplo}
+
+\subsection*{Exercícios}
+
+\nivel{1}{fixação}
+\begin{exercicios}
+\item Calcule:
+\par\nopagebreak
+\begin{itens}(1)
+  \task $C(8, 2)$;
+  \task $C(10, 7)$;
+  \task $n$, sabendo que $C(n, 2)=21$.
+\end{itens}
+
+\item Doze pessoas se cumprimentam, todas entre si, uma única vez. Quantos apertos de mão ocorrem?
+
+\juntos
+\item \par\nopagebreak
+\begin{itens}(1)
+  \task Quantas diagonais tem um decágono?
+  \task Quantos triângulos têm vértices nos vértices de um decágono?
+\end{itens}
+
+\end{exercicios}
+
+\nivel{2}{aplicação}
+\begin{exercicios}[resume]
+\item Quantos jogos simples de 6 números existem em uma loteria com 60 números? Deixe a conta indicada e calcule com calculadora.
+
+\item Entre 7 professores e 5 estudantes, quantas comissões de 4 pessoas têm pelo menos 1 professor?
+
+\item Há 10 pontos no plano. Quatro estão na mesma reta e não há outro trio alinhado. Quantas retas e quantos triângulos eles determinam?
+
+\item Em uma malha de ruas, uma pessoa vai do ponto $(0, 0)$ ao ponto $(4, 3)$, andando só para a direita ou para cima. Quantos caminhos existem? Quantos passam pelo ponto $(2, 1)$?
+
+\item De quantas maneiras 9 pessoas podem ser divididas em 3 grupos de 3, sem nome para os grupos?
+
+\item Qual é o coeficiente de $x^{3}$ em $(x+2)^{5}$?
+
+\end{exercicios}
+
+\subsubsection*{Oficina olímpica}
+\begin{exercicios}[resume]
+\item Uma sorveteria tem 5 sabores. Quantas taças de 3 bolas são possíveis, com repetição de sabores e sem considerar a ordem?
+
+\item Quantos subconjuntos de 3 elementos de $\{1, 2, \ldots, 10\}$ não têm dois números consecutivos?
+
+\item Uma moeda é lançada 6 vezes. Em quantas sequências aparecem exatamente 4 caras? E pelo menos 4 caras?
+
+\item Quantos inteiros de 1 a 1000 não são divisíveis por 2, nem por 3, nem por 5?
+
+\end{exercicios}

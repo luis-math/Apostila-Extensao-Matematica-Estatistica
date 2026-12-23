@@ -1,0 +1,236 @@
+\chapter{Geometria plana}
+
+\encontro{Ângulos, semelhança e Pitágoras}
+\objetivo{Usar ângulos, semelhança e relações métricas para calcular medidas inacessíveis.}
+
+\begin{roteiro}
+10 min & Correção da tarefa \\
+15 min & Prática: medir a altura de um poste ou prédio pela sombra \\
+25 min & Teoria essencial \\
+15 min & Exemplos resolvidos \\
+30 min & Exercícios \\
+5 min & Fechamento e tarefa \\
+\end{roteiro}
+
+\subsection*{Teoria essencial}
+\conceito{Ângulos.} Em retas paralelas cortadas por uma transversal, ângulos correspondentes são iguais e ângulos alternos internos são iguais. A soma dos ângulos internos de um triângulo é $180^{\circ}$. Em um polígono de $n$ lados:
+
+\[
+\text{soma dos ângulos internos}=(n-2)\cdot 180^{\circ}
+\]
+
+\conceito{Congruência.} Dois triângulos são congruentes nos casos LAL, ALA, LLL e LAAo.
+
+\conceito{Semelhança.} Dois triângulos com dois ângulos iguais são semelhantes: os lados correspondentes são proporcionais, com razão $k$. As áreas ficam na razão $k^{2}$.
+
+\conceito{Tales.} Retas paralelas determinam segmentos proporcionais sobre duas transversais.
+
+\conceito{Triângulo retângulo.} Todas as relações abaixo saem da semelhança mostrada na figura.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (B) at (0,0); \coordinate (C) at (10,0); \coordinate (H) at (3.6,0); \coordinate (A) at (3.6,4.8);
+  \fill[cor!15] (B) -- (H) -- (A) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \draw[thick, cor] (A) -- (H);
+  \pic[draw, angle radius=2.6mm] {right angle=C--H--A};
+  \pic[draw, angle radius=2.6mm] {right angle=B--A--C};
+  \node[above] at (A) {$A$}; \node[left] at (B) {$B$}; \node[right] at (C) {$C$}; \node[below] at (H) {$H$};
+  \path (A) -- node[above left] {$c$} (B) (A) -- node[above right] {$b$} (C) (A) -- node[right] {$h$} (H);
+  \path (B) -- node[below] {$n$} (H) -- node[below] {$m$} (C);
+  \draw[<->, gray] (0,-0.95) -- node[below, black] {$a=m+n$} (10,-0.95);
+\end{tikzpicture}
+\caption{A altura divide o triângulo retângulo em dois semelhantes a ele}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Relação} & \textbf{Expressão} \\
+\midrule
+Pitágoras & $a^{2}=b^{2}+c^{2}$ \\
+Cateto e projeção & $b^{2}=a\cdot m$ e $c^{2}=a\cdot n$ \\
+Altura e projeções & $h^{2}=m\cdot n$ \\
+Produto dos catetos & $b\cdot c=a\cdot h$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\conceito{Dois resultados úteis.} A diagonal do quadrado de lado $L$ mede $L\sqrt{2}$. A altura do triângulo equilátero de lado $L$ mede $\dfrac{L\sqrt{3}}{2}$.
+
+\subsection*{Exemplos resolvidos}
+\begin{exemplo}
+Um poste projeta sombra de 6~m. No mesmo instante, uma pessoa de 1,80~m projeta sombra de 1,20~m. Qual é a altura do poste?
+\solucao Os raios de sol são paralelos e os triângulos são semelhantes: $\frac{H}{1{,}80}=\frac{6}{1{,}20}=5$. Logo $H=9$~m.
+\end{exemplo}
+
+\begin{exemplo}
+Os catetos de um triângulo retângulo medem 6 e 8. Calcule a hipotenusa, a altura e as projeções.
+\solucao $a=\sqrt{36+64}=10$. De $6\cdot 8=10h$, vem $h=4{,}8$. As projeções são $\frac{36}{10}=3{,}6$ e $\frac{64}{10}=6{,}4$.
+\end{exemplo}
+
+\begin{exemplo}
+Os ângulos de um triângulo medem $2x+10^{\circ}$, $3x$ e $x+20^{\circ}$. Quanto mede cada um?
+\solucao $6x+30^{\circ}=180^{\circ}$, então $x=25^{\circ}$. Os ângulos medem $60^{\circ}$, $75^{\circ}$ e $45^{\circ}$.
+\end{exemplo}
+
+\subsection*{Exercícios}
+
+\nivel{1}{fixação}
+\begin{exercicios}
+\item \par\nopagebreak
+\begin{itens}(1)
+  \task Os ângulos de um triângulo são proporcionais a 1, 2 e 3. Calcule-os.
+  \task Calcule a soma dos ângulos internos de um octógono e cada ângulo interno do octógono regular.
+\end{itens}
+
+\item Dois ângulos alternos internos, formados por retas paralelas e uma transversal, medem $3x-10^{\circ}$ e $2x+25^{\circ}$. Quanto mede cada um?
+
+\juntos
+\item Calcule:
+\par\nopagebreak
+\begin{itens}(1)
+  \task a hipotenusa, com catetos 5 e 12;
+  \task o outro cateto, com hipotenusa 25 e cateto 7;
+  \task a diagonal de um quadrado de lado 6;
+  \task a altura de um triângulo equilátero de lado 8.
+\end{itens}
+
+\item No triângulo $ABC$, $D$ está em $AB$, $E$ está em $AC$ e $DE$ é paralelo a $BC$. Se $AD=4$, $DB=6$ e $DE=6$, quanto mede $BC$?
+
+\end{exercicios}
+
+\nivel{2}{aplicação}
+\begin{exercicios}[resume]
+\item Os catetos de um triângulo retângulo medem 9 e 12. Calcule a hipotenusa, a altura relativa a ela e as projeções dos catetos.
+
+\item Uma rampa vence um desnível de 0,60~m com inclinação de 8\%, isto é, altura igual a 8\% do comprimento horizontal. Qual é o comprimento horizontal? E o da rampa, com calculadora?
+
+\item Dois postes verticais, de 6~m e 11~m, estão a 12~m um do outro em terreno plano. Qual é a distância entre os topos?
+
+\item Dois triângulos semelhantes têm razão $\frac{2}{3}$ entre os lados. O menor tem área 20~cm$^{2}$. Qual é a área do maior?
+
+\item Um trapézio isósceles tem bases 8 e 20 e lados oblíquos de 10. Calcule a altura e a área.
+
+\end{exercicios}
+
+\nivel{3}{desafio}
+\begin{exercicios}[resume]
+\item Uma folha retangular de 6 cm por 8 cm é dobrada de modo que dois vértices opostos coincidam. Quanto mede a dobra?
+
+\item Um quadrado está inscrito em um triângulo retângulo de catetos 6 e 12, com um vértice no ângulo reto e o vértice oposto na hipotenusa. Quanto mede o lado do quadrado?
+
+\item Use as relações $b^{2}=a\cdot m$ e $c^{2}=a\cdot n$ para demonstrar o teorema de Pitágoras.
+
+\end{exercicios}
+
+\encontro{Áreas e circunferência}
+\objetivo{Calcular áreas por fórmula e por decomposição e usar propriedades da circunferência.}
+
+\begin{roteiro}
+10 min & Correção da tarefa \\
+25 min & Teoria essencial \\
+20 min & Exemplos resolvidos \\
+40 min & Exercícios \\
+5 min & Fechamento e tarefa \\
+\end{roteiro}
+
+\subsection*{Teoria essencial}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Figura} & \textbf{Área} \\
+\midrule
+Retângulo e paralelogramo & $\text{base}\cdot\text{altura}$ \\
+Triângulo & $\dfrac{\text{base}\cdot\text{altura}}{2}$\altalinha \\
+Triângulo equilátero de lado $L$ & $\dfrac{L^{2}\sqrt{3}}{4}$\altalinha \\
+Triângulo de lados $a$, $b$, $c$ (Herão) & $\sqrt{p(p-a)(p-b)(p-c)}$, com $p=\dfrac{a+b+c}{2}$\altalinha \\
+Trapézio & $\dfrac{(B+b)\cdot h}{2}$\altalinha \\
+Losango & $\dfrac{D\cdot d}{2}$\altalinha \\
+Hexágono regular de lado $L$ & $6\cdot\dfrac{L^2\sqrt3}{4}$\altalinha \\
+Círculo & $\pi r^{2}$ \\
+Coroa circular & $\pi (R^{2}-r^{2})$ \\
+Setor de ângulo $\alpha$, em graus & $\dfrac{\alpha}{360}\cdot \pi r^{2}$\altalinha \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\conceito{Comprimentos.} Circunferência: $2\pi r$. Arco de ângulo $\alpha$, em graus: $\left(\dfrac{\alpha}{360}\right)\cdot 2\pi r$.
+
+\conceito{Na circunferência}
+
+\begin{itemize}
+  \item O ângulo inscrito mede metade do arco correspondente.
+  \item Todo triângulo inscrito que tem um diâmetro como lado é retângulo.
+  \item A reta tangente é perpendicular ao raio no ponto de contato.
+  \item De um ponto externo saem dois segmentos tangentes de mesmo comprimento.
+\end{itemize}
+
+\conceito{Estratégia para figuras compostas.} Some partes, subtraia partes ou rearranje. Um desenho limpo vale mais do que uma fórmula nova.
+
+\subsection*{Exemplos resolvidos}
+\begin{exemplo}
+Calcule a área da coroa de raios 5 cm e 3 cm.
+\solucao $\pi (25-9)=16\pi$~cm$^{2}$.
+\end{exemplo}
+
+\begin{exemplo}
+Um setor tem raio 6 cm e ângulo de $60^{\circ}$. Calcule a área e o comprimento do arco.
+\solucao $60^{\circ}$ é $\frac{1}{6}$ da volta. Área: $\frac{36\pi}{6}=6\pi$~cm$^{2}$. Arco: $\frac{12\pi}{6}=2\pi$ cm.
+\end{exemplo}
+
+\begin{exemplo}
+Um círculo está inscrito em um quadrado de lado 10 cm. Qual é a área entre eles?
+\solucao O raio é 5. A área é $100-25\pi$, cerca de 21,5~cm$^{2}$.
+\end{exemplo}
+
+\subsection*{Exercícios}
+
+\nivel{1}{fixação}
+\begin{exercicios}
+\item Calcule a área:
+\par\nopagebreak
+\begin{itens}(1)
+  \task triângulo de base 10 e altura 7;
+  \task trapézio de bases 12 e 8 e altura 5;
+  \task losango de diagonais 10 e 24 (calcule também o lado);
+  \task triângulo equilátero de lado 6.
+\end{itens}
+
+\item Uma circunferência tem comprimento $20\pi$ cm. Calcule o raio e a área do círculo.
+
+\item Um setor tem raio 9 cm e ângulo de $120^{\circ}$. Calcule a área e o comprimento do arco.
+
+\juntos
+\item \par\nopagebreak
+\begin{itens}(1)
+  \task Um ângulo central mede $110^{\circ}$. Quanto mede o ângulo inscrito no mesmo arco?
+  \task Um triângulo inscrito tem um lado igual ao diâmetro e um ângulo de $35^{\circ}$. Quais são os outros ângulos?
+\end{itens}
+
+\end{exercicios}
+
+\nivel{2}{aplicação}
+\begin{exercicios}[resume]
+\item Uma pizza de 30 cm de diâmetro custa R\$~45,00. Outra, de 40 cm, custa R\$~72,00. Qual tem o menor preço por área?
+
+\item Uma pista é formada por um retângulo de 100~m por 64~m, com um semicírculo em cada lado de 64~m. Calcule o comprimento do contorno e a área total. Use $\pi \approx 3{,}14$.
+
+\item Um triângulo tem lados 13, 14 e 15. Calcule a área, a altura relativa ao lado 14 e o raio da circunferência inscrita. Sugestão: área $=$ $p\cdot r$.
+
+\item Calcule a área de um hexágono regular de lado 4 cm.
+
+\item O piso de uma sala de 6~m por 4,5~m será coberto com placas de 50 cm por 50 cm. Quantas placas comprar, com 10\% de sobra?
+
+\end{exercicios}
+
+\nivel{3}{desafio}
+\begin{exercicios}[resume]
+\item Em um quadrado de lado 10 cm, desenham-se para dentro quatro semicírculos, cada um com um lado como diâmetro. Eles formam uma flor de quatro pétalas. Qual é a área da flor?
+
+\item Três círculos de raio 1 são tangentes dois a dois. Qual é a área da região fechada entre eles?
+
+\item De um ponto $P$, traça-se um segmento tangente de 12 cm a uma circunferência de raio 5 cm. Qual é a menor distância de $P$ até a circunferência?
+
+\end{exercicios}

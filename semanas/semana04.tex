@@ -1,0 +1,227 @@
+\chapter{Funções afim e quadrática}
+
+\encontro{Função afim}
+\objetivo{Entender função como relação de dependência e modelar situações com taxa de variação constante.}
+
+\begin{roteiro}
+10 min & Correção da tarefa \\
+30 min & Teoria essencial \\
+20 min & Exemplos resolvidos \\
+35 min & Exercícios \\
+5 min & Fechamento e tarefa \\
+\end{roteiro}
+
+\subsection*{Teoria essencial}
+\conceito{Função.} Uma função $f$ de $A$ em $B$ associa a cada $x$ de $A$ um único $y=f(x)$ de $B$. $A$ é o domínio. O conjunto dos valores $f(x)$ é a imagem.
+
+\conceito{Função afim.} $f(x)=ax+b$, com $a\ne 0$. O gráfico é uma reta.
+
+\begin{itemize}
+  \item $b$ é o valor inicial: a reta corta o eixo $y$ em $(0, b)$.
+  \item $a$ é a taxa de variação: quanto $f$ aumenta quando $x$ aumenta 1.
+  \item \textbf{Zero da função:} $x=-\frac{b}{a}$, onde a reta corta o eixo $x$.
+\end{itemize}
+
+\[
+a=\frac{y_{2}-y_{1}}{x_{2}-x_{1}}
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[plano, xmin=-4, xmax=6, ymin=-3, ymax=9, xtick={-4,...,6}, ytick={-3,...,9}, width=7.6cm, height=8.6cm]
+  \addplot[cor, very thick, domain=-3:3] {2*x+3};
+  \addplot[corB, very thick, domain=-1.5:4.5] {-2*x+6};
+  \addplot[only marks, mark=*, cor] coordinates {(-1.5,0) (0,3)};
+  \addplot[only marks, mark=*, corB] coordinates {(3,0) (0,6)};
+  \node[above left, font=\footnotesize] at (axis cs:-1.5,0) {$-1{,}5$};
+  \node[above right, font=\footnotesize] at (axis cs:3,0) {$3$};
+  \node[below right, font=\footnotesize] at (axis cs:0,3) {$3$};
+  \node[right=2pt, font=\footnotesize] at (axis cs:0,6.1) {$6$};
+  \node[right, font=\footnotesize] at (axis cs:3,8.4) {$f(x)=2x+3$};
+  \node[right, font=\footnotesize] at (axis cs:4,-1.6) {$g(x)=-2x+6$};
+\end{axis}
+\end{tikzpicture}
+\caption{O sinal de $a$ decide se a reta sobe ou desce}
+\end{figure}
+
+Se $b=0$, $f(x)=ax$ é linear e representa uma proporção direta.
+
+\conceito{Como reconhecer.} Se acréscimos iguais em $x$ produzem acréscimos iguais em $y$, a função é afim.
+
+\subsection*{Exemplos resolvidos}
+\begin{exemplo}
+Encontre a função afim cujo gráfico passa por $(1, 5)$ e $(4, 11)$.
+\solucao $a=\dfrac{11-5}{4-1}=2$. Substituindo $(1, 5)$: $5=2+b$, então $b=3$ e $f(x)=2x+3$.
+\end{exemplo}
+
+\begin{exemplo}
+Um encanador cobra R\$~60,00 de visita mais R\$~45,00 por hora. Quanto custa um serviço de 3 horas? Quantas horas trabalhou se cobrou R\$~285,00?
+\solucao $P(t)=60+45t$. $P(3)=$ R\$~195,00. De $60+45t=285$, vem $t=5$ horas.
+\end{exemplo}
+
+\begin{exemplo}
+Estude o sinal de $g(x)=-2x+6$.
+\solucao O zero é $x=3$ e a função é decrescente. Portanto $g(x)>0$ para $x<3$ e $g(x)<0$ para $x>3$.
+\end{exemplo}
+
+\subsection*{Exercícios}
+
+\nivel{1}{fixação}
+\begin{exercicios}
+\item Seja $f(x)=3x-4$. Calcule $f(2)$, $f(-1)$, o zero de $f$ e o valor de $x$ para o qual $f(x)=11$.
+
+\juntos
+\item Encontre a função afim que passa por:
+\par\nopagebreak
+\begin{itens}(2)
+  \task $(0, 2)$ e $(3, 8)$;
+  \task $(-1, 4)$ e $(2, -5)$.
+\end{itens}
+
+\juntos
+\item Diga se é crescente ou decrescente, calcule o zero e estude o sinal:
+\par\nopagebreak
+\begin{itens}(2)
+  \task $f(x)=2x-10$;
+  \task $f(x)=-\frac{x}{2}+3$.
+\end{itens}
+
+\end{exercicios}
+
+\nivel{2}{aplicação}
+\begin{exercicios}[resume]
+\item Uma vela de 20 cm queima 2,5 cm por hora. Escreva a altura $h(t)$, indique o domínio e calcule a altura após 3 horas.
+
+\item A água congela a 0~\textdegree{}C, ou 32~\textdegree{}F, e ferve a 100~\textdegree{}C, ou 212~\textdegree{}F. Escreva $F$ em função de $C$. Em que temperatura as duas escalas marcam o mesmo número?
+
+\item A locadora A cobra R\$~90,00 por dia mais R\$~0,60 por km. A locadora B cobra R\$~60,00 por dia mais R\$~0,80 por km. Para quais distâncias diárias a locadora A é mais barata?
+
+\item Uma caixa-d'água esvazia a uma taxa constante. Às 8~h havia 1000~L; às 11~h, 760~L. A que horas ficará vazia?
+
+\item Em um imposto fictício, rendas de até R\$~2.000,00 são isentas e paga-se 10\% apenas sobre o que exceder esse valor. Escreva o imposto $I(x)$ por partes. Quanto paga quem ganha R\$~3.500,00? Quem pagou R\$~260,00 ganha quanto?
+
+\end{exercicios}
+
+\nivel{3}{desafio}
+\begin{exercicios}[resume]
+\item Uma função afim crescente satisfaz $f(f(x))=4x+9$ para todo $x$ real. Encontre $f$.
+
+\item Calcule a área do triângulo formado pelos eixos coordenados e pela reta $y=-\frac{3}{4}x+6$.
+
+\item Uma função satisfaz $f(0)=2$ e $f(n+1)=f(n)+3$ para todo natural $n$. Calcule $f(100)$ e explique por que ela se comporta como uma função afim.
+
+\end{exercicios}
+
+\encontro{Função quadrática}
+\objetivo{Ler o gráfico da parábola e resolver problemas de máximo e mínimo.}
+
+\begin{roteiro}
+10 min & Correção da tarefa \\
+30 min & Teoria essencial \\
+20 min & Exemplos resolvidos \\
+35 min & Exercícios \\
+5 min & Fechamento do bloco 1 \\
+\end{roteiro}
+
+\subsection*{Teoria essencial}
+\conceito{Função quadrática.} $f(x)=ax^{2}+bx+c$, com $a\ne 0$. O gráfico é uma parábola.
+
+\begin{itemize}
+  \item $a>0$: concavidade para cima e valor mínimo no vértice.
+  \item $a<0$: concavidade para baixo e valor máximo no vértice.
+  \item $c$ é a ordenada do ponto em que a parábola corta o eixo $y$.
+  \item O vértice é $V=\left(-\dfrac{b}{2a}, -\dfrac{\Delta}{4a}\right)$.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[plano, xmin=-2, xmax=6, ymin=-2, ymax=8, xtick={-2,...,6}, ytick={-2,...,8}, width=7.2cm, height=8.2cm]
+  \addplot[cor, very thick, domain=-1:5, samples=80] {x^2-4*x+3};
+  \draw[dashed, gray] (axis cs:2,-2) -- (axis cs:2,8);
+  \addplot[only marks, mark=*, cor] coordinates {(1,0) (3,0) (2,-1) (0,3)};
+  \node[below left, font=\footnotesize] at (axis cs:1,0) {$1$};
+  \node[below right, font=\footnotesize] at (axis cs:3,0) {$3$};
+  \node[left, font=\footnotesize] at (axis cs:0,3) {$3$};
+  \node[below right, font=\footnotesize] at (axis cs:2,-0.9) {$V(2,-1)$};
+  \node[right, font=\footnotesize, gray!60!black] at (axis cs:2,6) {$x=2$};
+  \node[right, font=\footnotesize] at (axis cs:5,7.4) {$f(x)=x^2-4x+3$};
+\end{axis}
+\end{tikzpicture}
+\caption{O vértice fica no ponto médio entre os zeros}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Forma} & \textbf{Expressão} & \textbf{O que mostra} \\
+\midrule
+Geral & $f(x)=ax^{2}+bx+c$ & Corte no eixo $y$ \\
+Fatorada & $f(x)=a(x-x_{1})(x-x_{2})$ & Zeros \\
+Canônica & $f(x)=a(x-m)^{2}+k$ & Vértice $(m, k)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\conceito{Dica.} Para achar o vértice, calcule a média dos zeros e substitua na função. Costuma ser mais rápido do que decorar a fórmula.
+
+\subsection*{Exemplos resolvidos}
+\begin{exemplo}
+Estude $f(x)=x^{2}-4x+3$.
+\solucao Zeros: 1 e 3. Vértice: $x=2$ e $f(2)=-1$. Como $a>0$, o mínimo é $-1$ e a imagem é $\mathopen{[}-1, +\infty \mathclose{[}$.
+\end{exemplo}
+
+\begin{exemplo}
+Uma bola é lançada para cima e sua altura, em metros, é $h(t)=20t-5t^{2}$. Qual é a altura máxima e quando a bola volta ao solo?
+\solucao Os zeros são $t=0$ e $t=4$. O máximo ocorre em $t=2$, com $h(2)=20$. Altura máxima de 20~m; volta ao solo em 4~s.
+\end{exemplo}
+
+\begin{exemplo}
+Com 60~m de cerca, deseja-se cercar uma área retangular encostada em um muro, que serve como um dos lados. Quais dimensões dão a maior área?
+\solucao Se os lados perpendiculares ao muro medem $x$, o outro mede $60-2x$. A área é $A(x)=x(60-2x)$, com zeros 0 e 30. O máximo está em $x=15$: lados de 15~m e 30~m, área de 450~m$^{2}$.
+\end{exemplo}
+
+\subsection*{Exercícios}
+
+\nivel{1}{fixação}
+\begin{exercicios}
+\item Para $f(x)=x^{2}-6x+5$, determine zeros, vértice, corte no eixo $y$ e imagem. Esboce o gráfico.
+
+\item Faça o mesmo para $f(x)=-x^{2}+2x+8$.
+
+\juntos
+\item Escreva na forma canônica:
+\par\nopagebreak
+\begin{itens}(2)
+  \task $f(x)=x^{2}+8x+10$;
+  \task $f(x)=2x^{2}-12x+11$.
+\end{itens}
+
+\item Uma função quadrática tem zeros $-1$ e 3, e seu gráfico passa por $(0, -6)$. Encontre a função.
+
+\end{exercicios}
+
+\nivel{2}{aplicação}
+\begin{exercicios}[resume]
+\item Uma loja vende 100 camisetas por mês a R\$~40,00. A cada R\$~1,00 de desconto, vende 5 a mais. Qual preço maximiza a receita? Qual é a receita máxima?
+
+\item Um projétil tem altura $h(t)=-5t^{2}+30t+35$, em metros e segundos. Determine a altura inicial, a altura máxima e o instante em que toca o solo.
+
+\item Um túnel tem seção parabólica, com 8~m de largura no chão e 4~m de altura no centro. Um caminhão de 4~m de largura e 2,8~m de altura passa pelo centro. Qual é a folga vertical nas quinas superiores do caminhão?
+
+\item Para quais valores de $k$ o gráfico de $f(x)=x^{2}-kx+k+3$ tangencia o eixo $x$?
+
+\item Para qual valor de $k$ a reta $y=2x+k$ encontra a parábola $y=x^{2}$ em um único ponto?
+
+\end{exercicios}
+
+\nivel{3}{desafio}
+\begin{exercicios}[resume]
+\item Dois números reais têm soma 10. Qual é o menor valor possível da soma de seus quadrados?
+
+\item Seja $f(x)=x^{2}+bx+c$, com $f(1)=f(5)$. Coloque em ordem crescente $f(0)$, $f(3)$ e $f(7)$.
+
+\item Encontre o valor mínimo de $x^{4}-6x^{2}+10$ e os valores de $x$ em que ele ocorre.
+
+\end{exercicios}
